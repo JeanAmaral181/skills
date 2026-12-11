@@ -62,10 +62,18 @@ not a recitation - skip what doesn't apply.
 - Null checks, early returns, and guard clauses present on risky inputs?
 - Are external calls (network, disk, DB) wrapped with timeouts and sane failure
   behavior? What happens on partial write / retry?
+- Retries only on transient errors and idempotent operations, with backoff and
+  jitter, at one level only (not in the job and again in the HTTP client)?
+- No network call inside a database transaction; side effects after commit go
+  through an outbox or a job enqueued in the same transaction
+  (`distributed-systems.md`).
 - A native or network side effect inside a flow that must feel instant (logout,
   navigation, closing a screen) needs its own short timeout, and the rest of the
   flow continues when it fails.
 - No bare `console.log` / `print` / debugger statements left behind.
+- Every caller wraps the same call in an empty `catch`? The error probably
+  shouldn't exist: redefine the operation so the case isn't an error (Ousterhout
+  ch. 10, `software-design.md`). Errors callers must act on stay exposed.
 
 ### 3. Security  *(amplified, not unique, in AI code)*
 - Injection: SQL/NoSQL, command, XSS, template, path traversal.
@@ -101,9 +109,14 @@ not a recitation - skip what doesn't apply.
 - **Single responsibility** - does each unit do one thing?
 - **Deep modules** - simple interface over meaningful implementation; avoid
   shallow wrappers that just forward calls.
+- **Information hiding** - does one design decision (a format, a protocol, a
+  business rule) live in more than one module? Is the code split by execution
+  order (read / process / write) when those steps share knowledge?
 - Naming matches the codebase's existing vocabulary (see pillar 8).
-- Reasonable function length and nesting depth; complex logic is commented with
-  *why*, not *what*.
+- Reasonable nesting depth; complex logic is commented with *why*, not *what*.
+  A long method that is cohesive is fine: split only if the pieces get simpler
+  interfaces, not to hit a line count.
+- Full red-flag sweep with diagnostic questions: `software-design.md`.
 - SOLID / GRASP applied where natural - not cargo-culted.
 
 ### 7. Tests
@@ -113,6 +126,13 @@ not a recitation - skip what doesn't apply.
   worse than no test - it gives false confidence.)
 - For a race, prefer a deterministic test (stale input, row changed underneath)
   over threads and sleeps.
+- Right layer: pure logic in unit tests, screens with React Native Testing Library
+  and a mocked network (MSW), only vital flows in E2E (Maestro). No full-screen
+  snapshots, no `sleep`; async UI waits with `findBy`/`waitFor`.
+- A bug fix comes with a test at the lowest layer that reproduces it, and that
+  test fails when the fix is reverted. In an Expo app with `ceo-mobile-qa`
+  installed, the setup and the traps (MSW 3 in Jest, `expo/fetch` stub) are in its
+  `references/15-suite-de-testes-automatizados.md`.
 
 ### 8. Consistency with local conventions  *(AI's #1 readability failure)*
 AI code "looks consistent but violates *local* patterns." Before approving:

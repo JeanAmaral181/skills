@@ -39,7 +39,18 @@ that is safe to share across every project. The
 knowledge inside one store.
 
 Call it directly (`python3 scripts/cortex.py ...` or `./scripts/cortex.sh ...`).
-Add `--json` to any command for machine-readable output in agent pipelines.
+Add `--json` before the command for machine-readable output in agent pipelines:
+`python3 scripts/cortex.py --json search "auth"` (after the command it is rejected).
+
+### First run
+- Needs `python3` (or `python`) on PATH. No `pip install`: stdlib only.
+- Optional: `chmod +x scripts/cortex.sh scripts/*.py` and
+  `alias cortex="$(pwd)/scripts/cortex.sh"`, so any shell can call `cortex ...`.
+- `python3 scripts/cortex.py init` creates the store; `python3 scripts/cortex.py stats` confirms it works.
+- `scripts/` is the skill's own directory: resolve it to an absolute path when the
+  shell is in the project under review.
+- Machine-readable output: `--json` goes before the command for cortex
+  (`cortex.py --json search "auth"`), after it for `dup_scan` and `context_map`.
 
 ## Data model
 - **memory**: `uid` (e.g. `m_1a2b3c4d`), `kind`, `text`, `tags`, `scope`,

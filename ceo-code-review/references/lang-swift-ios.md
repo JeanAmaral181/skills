@@ -136,9 +136,9 @@ judging any line, and treat every concurrency warning as a real bug report.**
   it with the App Store privacy answers.
 
 ### 12. Dependency managers: SwiftPM first, CocoaPods ending
-- **Wrong**: adding new CocoaPods dependencies. The CocoaPods trunk becomes
-  read-only on December 2, 2026 (test run November 1 to 7): existing builds keep
-  working, but no new pods or versions will be published there.
+- **Wrong**: adding new CocoaPods dependencies. The CocoaPods trunk was
+  scheduled to become read-only on December 2, 2026 (test run November 1 to 7):
+  existing builds keep working, but no new pods or versions get published there.
 - **Fix**: prefer Swift Package Manager; plan migration of remaining pods (or
   vendor them). Commit `Package.resolved` for apps, pin versions with
   `.upToNextMinor`/exact where stability matters, and review every new package's
