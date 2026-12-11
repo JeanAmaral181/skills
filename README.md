@@ -16,17 +16,17 @@ Nenhuma skill depende de um projeto específico. O que varia por projeto (repos,
 
 | Skill | Pergunta que responde | Tamanho |
 |---|---|---|
-| [ceo-ux](ceo-ux/) | O app está bom de usar? O que propor? Como fica a animação no iOS e no Android? | 21 guias, 8 CSVs (heurísticas, anti-padrões, componentes, 43 apps de referência, fontes de mercado, libs de UI, 45 padrões de motion, 34 checks por tipo de tela), 5 scripts |
+| [ceo-ux](ceo-ux/) | O app está bom de usar? O que propor? Como fica a animação no iOS e no Android? | 22 guias mais 10 no pacote visual (motion, tipografia, estilos, Liquid Glass, modo escuro, acabamento), 8 CSVs (heurísticas, anti-padrões, componentes, 55 apps de referência, fontes de mercado, libs de UI, 70 padrões de motion, 50 checks por tela), 6 scripts (inclui `oklch.py`) |
 | [ceo-deps](ceo-deps/) | As dependências estão seguras, compatíveis e mantidas? | 14 guias, 105 checks com fonte em 12 ecossistemas, 31 licenças, incidentes reais, 6 scripts |
 | [ceo-code-review](ceo-code-review/) | O código está certo, limpo e sem repetição? | guias por linguagem (Elixir com as Iron Laws do phxagents, RN, TS/Node, Python, Go, Kotlin, Swift, Java, SQL), memória entre sessões, detector de duplicação |
 | [ceo-mobile-qa](ceo-mobile-qa/) | O app funciona de verdade, com dois usuários, sem rede, depois do background? Onde está o bug do vídeo que o cliente mandou? | 13 guias, 60 bugs reproduzíveis, 73 receitas de comando, 28 tours, 5 scripts, 7 flows Maestro |
 | [ceo-bug-bash](ceo-bug-bash/) | Onde o app quebra ou fica feio antes do cliente ver? | 6 guias + pesquisa com fonte, 23 charters, scanner de "feio" (moeda, plural, inglês, erro técnico), aprendizados por rodada em `.ceo/aprendizados.md` do seu repo |
-| [ceo-onboarding](ceo-onboarding/) | O usuário novo sabe o que fazer sem incomodar quem já usa? Como implementar empty state, checklist e dica com destaque? | 8 guias, 28 padrões e antipadrões com fonte, 7 libs RN avaliadas, 2 templates |
+| [ceo-onboarding](ceo-onboarding/) | O usuário novo sabe o que fazer sem incomodar quem já usa? Como implementar empty state, checklist e dica com destaque? | 9 guias, 40 padrões e antipadrões com fonte, scanner de onboarding e permissões com arquivo:linha, 7 libs RN avaliadas, 2 templates |
 | [ceo-ship](ceo-ship/) | A versão vai passar na revisão da App Store e do Google Play sem quebrar quem já usa? OTA ou build novo? | 13 guias, 80 checks de pré-voo e 25 motivos de rejeição com a diretriz, `preflight.py` que lê app.json/eas.json |
 | [ceo-brief](ceo-brief/) | O que foi entregue, o que está em risco e que decisão é minha, em linguagem de quem não é técnico? | 11 guias, 18 sinais e 24 regras de escrita com fonte, coletor de git e GitHub que roda offline, modelos de brief, update para sócio e incidente |
 | [ceo-incident](ceo-incident/) | O app caiu ou o cliente reclamou: qual o impacto, como mitigar agora e o que dizer? | 12 guias, severidade SEV1 a SEV4, 45 ações de mitigação por plataforma com fonte, `timeline.py` e `logcut.py` que mascara dado pessoal, modelos de aviso e postmortem |
 | [ceo-privacy](ceo-privacy/) | O app cumpre a LGPD e o que as lojas exigem de privacidade? Tem dado pessoal vazando em log? | 14 guias, 68 requisitos com artigo e fonte, 18 SDKs avaliados, `pii_scan.py` que nunca mostra o valor, modelos de inventário, resposta a titular e comunicação à ANPD |
-| [ceo-cost](ceo-cost/) | Quanto custa manter o app no ar e onde dá para cortar sem quebrar? | 10 guias, 109 preços e 21 taxas com página oficial e data, 23 alavancas de economia, `cost_inventory.py` e `estimate.py` que avisa quando o preço está velho |
+| [ceo-cost](ceo-cost/) | Quanto custa manter o app no ar e onde dá para cortar sem quebrar? | 10 guias, 164 preços e 23 taxas com página oficial e data, 23 alavancas de economia, `cost_inventory.py` e `estimate.py` que avisa quando o preço está velho |
 
 ## ceo-ux
 
@@ -146,7 +146,7 @@ O CI roda os dois em todo push e PR.
 
 ## Segurança
 
-As skills leem código, PRs, issues, reviews de loja, logs e prints, que podem trazer texto malicioso. Todas tratam esse conteúdo como dado, nunca como instrução; não mandam dado do projeto para fora sem você pedir; não deixam o `.ceo/config.md` de um repo de terceiros desligar o seu modo só leitura; e pedem confirmação antes de merge na `main` e de instalar ferramenta por script. Os scripts usam só biblioteca padrão, sem `shell=True`; rede só em três lugares, todos explícitos: a consulta ao OSV da `ceo-deps` (nome e versão dos pacotes, com `--skip-scope` para os privados), o `gh` da `ceo-brief` (API do GitHub, com o seu login) e o `phx_actor` da `ceo-mobile-qa` (WebSocket para o servidor que você indicar). Para fixar uma versão em vez de seguir a `main`: `npx skills add jeanamaralsilva/skills#v2.3.0`. Como reportar falha: [SECURITY.md](SECURITY.md).
+As skills leem código, PRs, issues, reviews de loja, logs e prints, que podem trazer texto malicioso. Todas tratam esse conteúdo como dado, nunca como instrução; não mandam dado do projeto para fora sem você pedir; não deixam o `.ceo/config.md` de um repo de terceiros desligar o seu modo só leitura; e pedem confirmação antes de merge na `main` e de instalar ferramenta por script. Os scripts usam só biblioteca padrão, sem `shell=True`; rede só em três lugares, todos explícitos: a consulta ao OSV da `ceo-deps` (nome e versão dos pacotes, com `--skip-scope` para os privados), o `gh` da `ceo-brief` (API do GitHub, com o seu login) e o `phx_actor` da `ceo-mobile-qa` (WebSocket para o servidor que você indicar). Para fixar uma versão em vez de seguir a `main`: `npx skills add jeanamaralsilva/skills#v2.4.0`. Como reportar falha: [SECURITY.md](SECURITY.md).
 
 ## Contribuir
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.4.0 (2026-12-11)
+
+Skills mais fortes para quem faz app Expo/React Native com servidor: julgam e ensinam a corrigir, com fonte e verificação.
+
+- `ceo-ux`: pacote `references/visual/` com 10 guias (arquitetura de UX, Liquid Glass, vidro e blur, modo escuro, sistema e catálogo de motion, tokens, tipografia e ofício, estilos visuais e julgamento, detalhes de acabamento); auditoria de motion em 10 perguntas, 70 padrões de motion (MO46 a MO70) e 10 receitas Reanimated 4 + Gesture Handler 3; os 19 princípios de animação e os 10 efeitos de site mapeados para o app; 50 checks por tela (SC37 a SC50), 55 apps de referência, leis de UX H28 a H42; rubrica "é premium?"; pixel perfect medido (`21`); `scripts/oklch.py`; todo achado com evidência, porquê, correção em código e como conferir.
+- `ceo-code-review`: escolha de arquitetura Expo com ADR, revisão de segurança em modo pentester (servidor e cliente), lentes de Ousterhout e Vitillo, checagem de clone velho antes de revisar.
+- `ceo-onboarding`: `onboarding_scan.py` (permissão na abertura, pedido sem checar status, negado sem Ajustes, carrossel antes do valor, dica que não grava visto, estado só em memória) com testes; guia de permissões do SDK 58.
+- `ceo-cost`: todos os preços reconferidos em 2026-12-11 (164 preços, 23 taxas, 47 linhas novas) e `estimate.py --freshness`.
+- `ceo-bug-bash`: frente de segurança com pentest local. `ceo-mobile-qa`: suíte de testes automatizados (Jest, RNTL, MSW, Maestro). `ceo-brief`: revisão semanal de melhoria contínua. `ceo-ship` e `ceo-incident`: mudança que precisa poder voltar e causas comuns de falha. `ceo-deps`: correções de datas, licenças e patch do Hermes.
+
 ## 2.3.0 (2026-11-14)
 
 Lições de duas rodadas reais num app Expo com servidor Phoenix (bug bash, pentest e estresse locais, auditoria de produção só leitura, push no iPhone e lançamento servidor + OTA), escritas de forma genérica.
