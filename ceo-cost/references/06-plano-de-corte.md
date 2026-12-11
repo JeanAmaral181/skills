@@ -1,6 +1,6 @@
 # Plano de corte
 
-Consultado em 2026-10-19.
+Consultado em 2026-12-11.
 
 ## Para cada corte possível
 | Campo | Como preencher |

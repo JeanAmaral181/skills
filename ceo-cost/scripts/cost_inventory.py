@@ -10,7 +10,8 @@ Reads, without writing anything and without network:
   Only the part before "=" is read. Real env files (.env, .env.local, .env.production) are
   never opened, and no value is ever printed.
 - Config files: eas.json, fly.toml, railway.json/toml, render.yaml, vercel.json, Procfile,
-  supabase/config.toml, firebase.json, google-services.json, GoogleService-Info.plist, Dockerfile.
+  supabase/config.toml, firebase.json, google-services.json, GoogleService-Info.plist, Dockerfile,
+  wrangler.toml/json/jsonc.
 - CI workflows (.github/workflows): macOS runners and cloud builds started by CI.
 
 Output: file:line, service and signal, plus the matching rows of data/pricing.csv and
@@ -47,8 +48,9 @@ DEP_FILES = {"package.json", "mix.exs", "pyproject.toml"}
 
 APP_CONFIGS = ("app.json", "app.config.ts", "app.config.js")
 
-# Services. "rows" says how to find prices: by service name in pricing.csv/fees.csv, or by metric
-# for generic signals (a Postgres URL can live on any host).
+# Services. Prices are found by service name in pricing.csv/fees.csv, by "prices" (a list of service
+# names, when one signal covers several vendors) or by "metric" for generic signals (a Postgres URL
+# can live on any host).
 SERVICES = {
     "Expo EAS": {"deps": ["eas-cli", "expo-updates", "expo-dev-client"], "files": ["eas.json"]},
     "Apple App Store": {"files": ["ios/Podfile"], "env": [r"APPLE_TEAM_ID", r"ASC_\w+", r"APP_STORE_CONNECT\w*"],
@@ -87,7 +89,14 @@ SERVICES = {
     "RevenueCat": {"deps": ["react-native-purchases"], "env": [r"REVENUECAT_\w+"]},
     "Google Maps Platform": {"env": [r"(EXPO_PUBLIC_)?GOOGLE_MAPS_\w+"]},
     "E-mail transacional": {"deps": ["resend", "@sendgrid/mail", "postmark", "nodemailer", "swoosh", "bamboo"],
-                            "env": [r"RESEND_\w+", r"SENDGRID_\w+", r"POSTMARK_\w+", r"MAILGUN_\w+", r"SMTP_\w+"]},
+                            "env": [r"RESEND_\w+", r"SENDGRID_\w+", r"POSTMARK_\w+", r"MAILGUN_\w+", r"SMTP_\w+"],
+                            "prices": ["Resend", "SendGrid"]},
+    "Twilio SMS": {"deps": ["twilio", "ex_twilio"], "env": [r"TWILIO_\w+"]},
+    "Zenvia": {"env": [r"ZENVIA_\w+"]},
+    "Cloudflare R2": {"env": [r"(CLOUDFLARE_)?R2_\w+"]},
+    "Cloudflare Workers": {"deps": ["wrangler"], "files": ["wrangler.toml", "wrangler.json", "wrangler.jsonc"]},
+    "Neon": {"deps": ["@neondatabase/serverless"], "env": [r"NEON_\w+"]},
+    "Gigalixir": {"env": [r"GIGALIXIR_\w+"]},
 }
 
 ENV_REF_RE = re.compile(
@@ -299,6 +308,8 @@ class Inventory:
             spec = SERVICES[service]
             if "metric" in spec:
                 rows = [r for r in pricing if r.get("metric") == spec["metric"]]
+            elif "prices" in spec:
+                rows = [r for r in pricing if r.get("service") in spec["prices"]]
             else:
                 rows = [r for r in pricing if r.get("service") == service]
             fee_names = spec.get("fees", [service])

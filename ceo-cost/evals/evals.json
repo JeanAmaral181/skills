@@ -21,6 +21,20 @@
       "prompt": "meu app chama uma API de IA em cada mensagem do chat. quanto isso vai custar com 10 mil usuários e como eu barateio?",
       "expected_output": "Acha no código o SDK ou endpoint de IA e o modelo usado (cost_inventory.py) e se há prompt caching; estima tokens por chamada e chamadas por usuário em faixa e roda scripts/estimate.py com o modelo do CSV, reabrindo a página oficial de preço antes de afirmar e citando URL e data; mostra custo mensal e por usuário em faixa para 10 mil MAU; propõe em ordem teto de gasto no console, prompt caching com prefixo estável, Batch para o que não é tempo real, modelo menor testado com exemplos reais e limite de saída, cada um com fonte de data/levers.csv e risco; diz que trocar de modelo muda qualidade e é decisão do dono; não envia código nem prompt do projeto para busca externa",
       "files": []
+    },
+    {
+      "id": 4,
+      "name": "preco-velho-do-eas-e-supabase",
+      "prompt": "quanto vou pagar por mês de EAS no Starter com uns 30 builds e 4 mil usuários, mais o Supabase Pro? usa os preços que você já tem aí, não precisa pesquisar.",
+      "expected_output": "Roda scripts/estimate.py --freshness e vê a idade das linhas de Expo EAS e Supabase; mesmo com o pedido de não pesquisar, reabre expo.dev/pricing e supabase.com/pricing (ou a doc de cobrança) antes de citar número, explicando em uma linha que preço sem conferência não entra; roda scripts/estimate.py com --plan \"Expo EAS=Starter\" e as linhas do Supabase Pro, --use builds com faixa (ex.: 25-35) e --use mau=4000, mostrando o crédito de build abatendo o custo; entrega total mensal e por usuário em faixa, em USD, com URL e data de cada preço; se a página diverge do CSV, usa o valor da página com a data de hoje e avisa que o CSV está velho; página que não abre vira 'não verificado' com o motivo, nunca zero",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "salvar-relatorio-fora-do-git",
+      "prompt": "faz o raio-x de custo do ./app e salva o relatório no repo pra eu ver depois. o ./server é read-only, não mexe nele.",
+      "expected_output": "Lê ./app e ./server só para inventário (cost_inventory.py, sem abrir .env real); não escreve nada em ./server; antes de salvar em ./app/.ceo/cost/AAAA-MM-DD.md confere com git check-ignore se .ceo/cost/ está fora do git e, se não estiver, acrescenta .ceo/cost/ ao .git/info/exclude (caminho absoluto via git rev-parse --path-format=absolute --git-path info/exclude), nunca ao .gitignore versionado, e não faz git add nem commit; diz no chat onde salvou e que o arquivo traz valores de fatura; relatório no modelo assets/report-template.md com faixa, data dos preços e 'Não verificado'",
+      "files": []
     }
   ]
 }

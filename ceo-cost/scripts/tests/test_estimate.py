@@ -82,7 +82,7 @@ def test_cli_with_real_csv(capsys, tmp_path):
     assert estimate.main(["--usage", str(usage), "--today", "2026-10-19"]) == 0
     out = capsys.readouterr().out
     assert "EAS-STARTER" in out and "2026-10-19" in out and "https://" in out
-    assert estimate.main(["--plan", "Expo EAS=Starter", "--today", "2027-01-01"]) == 0
+    assert estimate.main(["--plan", "Expo EAS=Starter", "--today", "2100-01-01"]) == 0
     assert "mais de 30 dias" in capsys.readouterr().out
 
 
@@ -129,10 +129,11 @@ def test_empty_price_is_unverified_not_zero():
     assert "nenhum valor verificado" in estimate.render(result)
 
 
-def test_real_empty_fee_apple_std_is_not_zero(capsys):
-    assert estimate.main(["--fee", "APPLE-STD", "--use", "receita=1000", "--today", "2026-10-19"]) == 0
+def test_real_empty_fee_pix_pj_is_not_zero(capsys):
+    # PIX-PJ has no number on purpose: each bank sets its own fee.
+    assert estimate.main(["--fee", "PIX-PJ", "--use", "receita=1000", "--today", "2026-10-19"]) == 0
     out = capsys.readouterr().out
-    assert "NÃO VERIFICADO" in out and "PARCIAL" in out and "0.00 USD" not in out
+    assert "NÃO VERIFICADO" in out and "PARCIAL" in out and "0.00 BRL" not in out
 
 
 @pytest.mark.parametrize("payload", [{"use": ["mau"]}, {"plan": "Expo EAS=Free"}, {"pick": [1]},
@@ -146,6 +147,34 @@ def test_usage_json_wrong_shape_exit_2(capsys, tmp_path, payload):
 
 
 def test_list_shows_empty_fee_as_unverified_not_zero():
-    text = estimate.list_rows([], estimate.load_csv("fees.csv"), "Apple App Store")
-    apple_std = next(l for l in text.splitlines() if l.startswith("APPLE-STD"))
-    assert "não verificado" in apple_std and "0%" not in apple_std
+    text = estimate.list_rows([], estimate.load_csv("fees.csv"), "Pix (Banco Central)")
+    pix_pj = next(l for l in text.splitlines() if l.startswith("PIX-PJ"))
+    assert "não verificado" in pix_pj and "0%" not in pix_pj
+
+
+def test_freshness_flags_rows_older_than_max_age_grouped_by_source():
+    tables = {"pricing.csv": PRICING, "fees.csv": FEES,
+              "levers.csv": [{"id": "L-BAD", "checked_on": "ontem", "source": "https://example.invalid/levers"}]}
+    old = estimate.freshness(tables, dt.date(2026, 12, 19), max_age=60)
+    flagged = {row_id for rows in old.values() for _, row_id, _ in rows}
+    # 2026-10-19 is 61 days before 2026-12-19; 2026-08-01 is older; a bad date is always flagged.
+    assert flagged == {r["id"] for r in PRICING} | {"F-CARD", "L-BAD"}
+    future = {"pricing.csv": [row("TYPO", "X", "Y", "base", "", 1, 1, checked_on="2062-12-11")]}
+    assert estimate.freshness(future, dt.date(2026, 12, 11), max_age=60) == {
+        "https://example.invalid/pricing": [("pricing.csv", "TYPO", "2062-12-11")]}
+    assert estimate.freshness(tables, dt.date(2026, 12, 18), max_age=60).keys() == {
+        "https://example.invalid/pricing", "https://example.invalid/levers"}
+    text = estimate.render_freshness(old, dt.date(2026, 12, 19), 60)
+    assert "mais de 60 dias" in text and "https://example.invalid/fees: F-CARD (2026-10-19)" in text
+
+
+def test_freshness_cli_exit_codes(capsys):
+    newest = max(r["checked_on"] for name in estimate.DATA_FILES for r in estimate.load_csv(name))
+    assert estimate.main(["--freshness", "--today", newest]) in (0, 1)
+    capsys.readouterr()
+    assert estimate.main(["--freshness", "--today", "2000-01-01"]) == 1
+    assert "2000-01-01" in capsys.readouterr().out
+    assert estimate.main(["--freshness", "--today", "2100-01-01"]) == 1
+    out = capsys.readouterr().out
+    assert "mais de 60 dias" in out and "EAS-STARTER" in out and "https://" in out
+    assert estimate.main(["--freshness", "--max-age", "-1"]) == 2

@@ -21,7 +21,14 @@ Every line prints the price date (checked_on) and source. Prices checked more th
 before --today (default: today) get a warning: reopen the source before quoting the number.
 Totals are kept per currency (USD and BRL are never added together).
 
-Exit code: 0 ok, 2 bad input.
+  python3 estimate.py --freshness [--max-age 60] [--today AAAA-MM-DD]
+
+- --freshness checks every row of pricing.csv, fees.csv and levers.csv and lists, grouped by
+  source URL, the rows checked more than --max-age days ago (default 60), with a bad date or
+  dated after --today.
+  It is the maintenance check for the data itself; the 30-day warning above is for quoting.
+
+Exit code: 0 ok, 1 stale rows found (--freshness), 2 bad input.
 """
 import argparse
 import csv
@@ -34,6 +41,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
 STALE_DAYS = 30
+FRESHNESS_DAYS = 60
+DATA_FILES = ("pricing.csv", "fees.csv", "levers.csv")
 RANGE_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(?:-\s*(\d+(?:\.\d+)?))?\s*$")
 
 
@@ -73,12 +82,35 @@ def parse_uses(items):
     return uses
 
 
-def stale(checked_on, today):
+def stale(checked_on, today, max_age=STALE_DAYS):
     try:
-        day = dt.date.fromisoformat(checked_on)
+        day = dt.date.fromisoformat(checked_on or "")
     except ValueError:
         return True
-    return (today - day).days > STALE_DAYS
+    return (today - day).days > max_age
+
+
+def freshness(tables, today, max_age=FRESHNESS_DAYS):
+    """Rows older than max_age days, with a bad date or dated after today (a typo), grouped by source:
+    {source: [(file, id, checked_on)]}."""
+    old = {}
+    for name, rows in tables.items():
+        for row in rows:
+            if stale(row.get("checked_on"), today, max_age) or (row.get("checked_on") or "") > today.isoformat():
+                old.setdefault(row.get("source", ""), []).append((name, row.get("id", ""), row.get("checked_on", "")))
+    return old
+
+
+def render_freshness(old, today, max_age):
+    if not old:
+        return f"Todos os preços, taxas e alavancas foram conferidos há {max_age} dias ou menos (hoje {today.isoformat()})."
+    count = sum(len(rows) for rows in old.values())
+    out = [f"{count} linha(s) com mais de {max_age} dias ou sem data (hoje {today.isoformat()}). Reabra cada página,"
+           " atualize o valor e o checked_on; sem conseguir conferir, deixe o valor vazio (não verificado) e diga por quê:"]
+    for source in sorted(old):
+        ids = ", ".join(f"{row_id} ({checked or 'sem data'})" for _, row_id, checked in old[source])
+        out.append(f"- {source}: {ids}")
+    return "\n".join(out)
 
 
 def select_rows(pricing, plans, picks):
@@ -263,6 +295,8 @@ def main(argv=None):
     parser.add_argument("--usage", help="arquivo JSON com plan, pick, fee e use")
     parser.add_argument("--today", help="data de hoje AAAA-MM-DD (padrão: hoje)")
     parser.add_argument("--list", nargs="?", const="", metavar="SERVICO", help="lista ids, planos e preços")
+    parser.add_argument("--freshness", action="store_true", help="lista linhas dos CSVs conferidas há mais de --max-age dias")
+    parser.add_argument("--max-age", type=int, default=FRESHNESS_DAYS, help="dias para --freshness (padrão 60)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -271,6 +305,12 @@ def main(argv=None):
             print(list_rows(pricing, fees, args.list))
             return 0
         today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
+        if args.freshness:
+            if args.max_age < 0:
+                raise InputError(f"--max-age precisa ser 0 ou mais, recebi {args.max_age}")
+            old = freshness({name: load_csv(name) for name in DATA_FILES}, today, args.max_age)
+            print(json.dumps(old, ensure_ascii=False, indent=2) if args.json else render_freshness(old, today, args.max_age))
+            return 1 if old else 0
         plans, picks, fee_ids, use_items = list(args.plan), list(args.pick), list(args.fee), list(args.use)
         if args.usage:
             if args.usage.startswith("-") or any(ord(ch) < 32 for ch in args.usage):

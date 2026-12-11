@@ -1,6 +1,6 @@
 # Brief e escopo
 
-Consultado em 2026-10-19.
+Consultado em 2026-12-11.
 
 ## O que o dono quer saber
 1. Quanto sai por mês hoje, em faixa.

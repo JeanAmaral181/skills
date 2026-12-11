@@ -161,3 +161,15 @@ def test_max_files_cut_is_reported_and_unread_repo_is_unverified(tmp_path, monke
     assert cost_inventory.main([str(first), str(second)]) == 0
     out = capsys.readouterr().out
     assert "cortada" in out and "first" in out and "não verificado" in out and "second" in out
+
+
+def test_sms_email_and_cloudflare_signals_carry_prices(tmp_path):
+    write(tmp_path, "package.json", {"name": "api", "dependencies": {"twilio": "5.0.0", "resend": "4.0.0"}})
+    write(tmp_path, "wrangler.toml", "name = 'edge'\n")
+    write(tmp_path, ".env.example", "R2_BUCKET=x\nZENVIA_TOKEN=y\n")
+    by_service = {i["servico"]: i for i in run(tmp_path)["servicos"]}
+    for name in ("Twilio SMS", "E-mail transacional", "Cloudflare Workers", "Cloudflare R2", "Zenvia"):
+        assert name in by_service, name
+    email_vendors = {r["service"] for r in by_service["E-mail transacional"]["precos"]}
+    assert {"Resend", "SendGrid"} <= email_vendors
+    assert by_service["Twilio SMS"]["precos"] and by_service["Cloudflare R2"]["precos"]

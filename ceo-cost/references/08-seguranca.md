@@ -1,6 +1,6 @@
 # Segurança da própria análise
 
-Consultado em 2026-10-19.
+Consultado em 2026-12-11.
 
 Olhar custo é mexer perto de chave de API, fatura e painel de produção. A análise não pode virar o incidente.
 

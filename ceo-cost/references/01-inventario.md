@@ -1,6 +1,6 @@
 # Inventário de serviços pagos
 
-Consultado em 2026-10-19.
+Consultado em 2026-12-11.
 
 ## Rodar
 ```bash
@@ -11,7 +11,7 @@ Saída 0: ok. Saída 2: caminho inválido, argumento começando com `-` ou 0 arq
 ## O que ele lê
 - Dependências: `package.json` (só blocos de dependências), `mix.exs`, `requirements*.txt`, `pyproject.toml`.
 - Nomes de variáveis de ambiente usados no código (`process.env.X`, `System.get_env("X")`, `os.environ`, `os.getenv`, `Deno.env.get`) e listados em `.env.example`, `.env.sample`, `.env.template`. Só o nome antes do `=`; o valor é descartado na hora.
-- Configs: `eas.json`, `fly.toml`, `railway.json` e `railway.toml`, `render.yaml`, `vercel.json`, `Procfile`, `supabase/config.toml`, `firebase.json`, `google-services.json`, `GoogleService-Info.plist`, `Dockerfile`, `app.json` e `app.config.*` (bundle iOS e pacote Android).
+- Configs: `eas.json`, `fly.toml`, `railway.json` e `railway.toml`, `render.yaml`, `vercel.json`, `wrangler.toml`, `Procfile`, `supabase/config.toml`, `firebase.json`, `google-services.json`, `GoogleService-Info.plist`, `Dockerfile`, `app.json` e `app.config.*` (bundle iOS e pacote Android).
 - Endpoints de IA no código (`api.anthropic.com`, `api.openai.com`, `generativelanguage.googleapis.com`).
 - Workflows em `.github/workflows`: runner macOS e build ou update do EAS disparado pelo CI.
 
@@ -29,7 +29,8 @@ Alguns sinais não dizem o fornecedor:
 Pergunte ao dono onde roda, ou peça para ver o painel. Até lá, "não verificado".
 
 ## Serviços sem linha de preço
-PostHog, RevenueCat, Google Maps Platform e e-mail transacional aparecem no inventário sem preço no CSV. Para estimar, abra a página oficial de preço do fornecedor agora, cite URL e data e escreva a faixa. Sem página oficial, "sem fonte oficial".
+RevenueCat, Google Maps Platform e Postmark ou Mailgun aparecem no inventário sem preço no CSV. Para estimar, abra a página oficial de preço do fornecedor agora, cite URL e data e escreva a faixa. Sem página oficial, "sem fonte oficial".
+E-mail transacional mostra as linhas de Resend e SendGrid; confira no código qual dos dois (ou outro) é usado antes de estimar.
 
 ## Completar à mão
 O código não mostra:

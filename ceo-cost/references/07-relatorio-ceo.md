@@ -1,8 +1,8 @@
 # Relatório para o dono
 
-Consultado em 2026-10-19.
+Consultado em 2026-12-11.
 
-Modelo: `assets/report-template.md`. Plano: `assets/plano-de-corte-template.md`. Salve em `.ceo/cost/AAAA-MM-DD.md`, fora do git.
+Modelo: `assets/report-template.md`. Plano: `assets/plano-de-corte-template.md`. Salve em `.ceo/cost/AAAA-MM-DD.md` com `.ceo/cost/` fora do git (se faltar, em `.git/info/exclude`, não no `.gitignore` versionado). Repo read-only: entregue só no chat.
 
 ## Regras
 - Primeira linha: custo do mês em faixa e custo por usuário ativo.
