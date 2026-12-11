@@ -38,6 +38,9 @@ Não há no simulador iOS. Opções: `toxic add -t timeout -a timeout=0` (equiva
 | Duplo toque | Maestro `tapOn repeat: 5 delay: 40`; agent-device `press --count 12 --interval-ms 45` | 1 registro, botão desabilitado durante a mutation (B01) |
 | Rajada do outro ator | `phx_actor` `{"repeat": 20, "push": ..., "interval": 10}` | ordem por sequência do servidor, nada perdido (B44) |
 | Timeout e reenvio | latency 11000 + usuário toca de novo | servidor processou 1x? idempotência (B40, B02) |
+| Resposta duplicada | o ator por API reenvia a mesma mensagem ou o mesmo id de operação; `Oban.drain_queue` com o job repetido | 1 efeito: descarte pelo id ou restrição única |
+| Resposta atrasada | latency no meio de um fluxo e o usuário fecha ou cancela antes de a resposta chegar | resultado atrasado não reabre nem sobrescreve o que já foi fechado |
+| Dependência fora por muito tempo | servidor local com a URL do terceiro (pagamento, push, mapa) apontada para um proxy do Toxiproxy; `toxic add -t timeout -a timeout=0` nele por vários minutos | o app avisa e segue no que não depende dela; o servidor para de chamar e não acumula fila nem conexões presas |
 | Relógio do cliente errado | Simulator > Features > Toggle time? não existe: use `SIMCTL_CHILD_TZ` para fuso e, para skew, mock de `Date.now` no dev build | expiração e contagem regressiva pelo relógio do servidor (B45) |
 | Fuso e DST | `SIMCTL_CHILD_TZ=America/Manaus`, `Europe/Lisbon`; servidor em UTC | hora certa para cada papel; `{:gap}`/`{:ambiguous}` no servidor (B30, B31) |
 | Locale | `-AppleLanguages "(pt-BR)" -AppleLocale pt_BR` vs `en_US` | vírgula decimal, data (B32) |
@@ -82,5 +85,6 @@ k6 run --vus 50 --duration 60s -e WS_URL=ws://localhost:4000/socket -e TOPIC=roo
 
 - Toxiproxy README e CLI: https://raw.githubusercontent.com/Shopify/toxiproxy/main/README.md ; https://raw.githubusercontent.com/Shopify/toxiproxy/main/cmd/cli/cli.go ; Homebrew: https://formulae.brew.sh/formula/toxiproxy
 - Network Link Conditioner: https://www.avanderlee.com/debugging/network-link-conditioner-utility/
+- Resposta duplicada, atrasada e dependência fora: Roberto Vitillo, *Understanding Distributed Systems*, caps. "Downstream resiliency" e "Testing".
 - k6 websockets (atual; `k6/experimental/websockets` está deprecado): https://grafana.com/docs/k6/latest/javascript-api/k6-websockets/
 - AppState iOS: https://reactnative.dev/docs/appstate ; Memória iOS: https://developer.apple.com/documentation/xcode/reducing-your-app-s-memory-use

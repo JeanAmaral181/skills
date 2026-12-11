@@ -1,5 +1,5 @@
 # Garbage-collector tour (TR07): passa por cada aba rápido, abre e fecha o primeiro item, volta. Acha crash de desmontagem.
-# maestro test -e APP_ID=<bundle> varredura-de-abas.yaml
+# maestro test -e APP_ID=<bundle> -e USERNAME=$TEST_USER_ADMIN -e PASSWORD=$TEST_PASS_ADMIN varredura-de-abas.yaml
 appId: ${APP_ID}
 ---
 - launchApp

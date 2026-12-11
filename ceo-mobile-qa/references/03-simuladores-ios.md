@@ -95,12 +95,17 @@ Web app instalável usado no iPhone se testa no WebKit iOS. Chrome headless não
 ## Limpeza (sempre, mesmo com falha)
 
 ```bash
-python3 scripts/sim_session.py cleanup          # ceo-* e runs/
+python3 scripts/sim_session.py cleanup          # ceo-* e runs/: só o que a sessão criou
+du -sh ~/Library/Developer/CoreSimulator/Devices ~/Library/Developer/Xcode/DerivedData
+```
+
+Disco ainda cheio? Os comandos abaixo mexem em simuladores e runtimes do desenvolvedor: só com o usuário confirmando, comando por comando.
+
+```bash
 xcrun simctl shutdown all
 xcrun simctl delete unavailable                # simuladores de runtimes que não existem mais
 xcrun simctl runtime list -v
 xcrun simctl runtime delete --dry-run --notUsedSinceDays 60   # veja antes; depois sem --dry-run
-du -sh ~/Library/Developer/CoreSimulator/Devices ~/Library/Developer/Xcode/DerivedData
 ```
 
 O `cleanup` preserva `runs/patches/` e `runs/keep/` (clipes de até 15 s citados no relatório, testes implementados ficam nas pastas do repo). Vídeos inteiros, prints, traces, logs e builds baixados vão embora. `DerivedData` pode ser apagado quando o Xcode está fechado. `~/Library/Developer/CoreSimulator/Caches` não tem recomendação oficial da Apple; apague só `dyld` dentro dela se o disco estiver cheio e o Xcode fechado, e diga no relatório. Antes do `cleanup`, corte o trecho citado (`ffmpeg -ss -to`) para `runs/keep/`; o resto da gravação some.

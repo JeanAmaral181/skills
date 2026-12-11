@@ -29,6 +29,7 @@ Não use para: revisar código sem rodar (`ceo-code-review`), opinar sobre UX (`
 
 ### 2. Mapa e matriz
 `references/02-mapa-e-matriz.md`.
+Antes de mapear, confira se o clone está em dia, sem `fetch`: `git rev-list --count HEAD..origin/main` nos dois repos. Acima de 0, teste e analise `origin/main` (ou a branch do PR) e diga no relatório quantos commits o clone local estava atrás.
 ```bash
 python3 scripts/map_flows.py <mobile>                 # telas, ações, estados, matriz de casos
 python3 scripts/map_realtime.py <mobile> <server>     # só servidor Phoenix: eventos pareados e gaps entre app e servidor
@@ -47,6 +48,7 @@ python3 scripts/sim_session.py create admin
 - Dois usuários: `references/05-multiusuario-tempo-real.md`, subagente `agents/actor-b.md`. Servidor Phoenix: `scripts/phx_actor.mjs` e `references/08-servidor-elixir.md`. Outro servidor: ator B por API REST (`curl`) ou cliente WebSocket genérico, e `map_realtime.py` não se aplica.
 - Estresse: `references/06-estresse-e-caos.md` (Toxiproxy, rede, ciclo de vida, memória, carga com `assets/k6-phoenix-ws.js`).
 - Performance: `references/09-performance-e-memoria.md` (xctrace, agent-device perf, orçamentos).
+- Suíte automatizada (Jest + RNTL + MSW, contrato com zod, Maestro no CI, custo do EAS, teste confiável sem sleep): `references/15-suite-de-testes-automatizados.md`. Todo bug provado na rodada vira teste na camada mais baixa que o reproduz.
 - PR ou dependência: `references/13-regressao-de-pr-e-dependencias.md` (diff → telas → matriz → escada de verificação; `ceo-code-review` revisa o patch, `ceo-deps` a dependência).
 - O outro repo e a entrega: `references/14-um-chat-dois-repos-e-entrega.md`. O chat abre num repo; o bug atravessa app e servidor. A skill acha o repo irmão, analisa `origin/main` dos dois, corrige os dois lados quando preciso e, em repo próprio, leva até a main: branch, teste na suíte, revisão contra tudo, PR, CI, merge na ordem certa, só depois de o usuário confirmar.
 
@@ -73,11 +75,11 @@ Arquivo do repo alterado só para a rodada (ex.: perfil de simulador no `eas.jso
 - **"Não testado" é resultado.** Nunca "parece ok". O que não rodou (sem credencial, só no aparelho, sem tempo) entra na lista.
 - **Dois clientes para tempo real, sempre.** O segundo pode ser o `phx_actor.mjs` (servidor Phoenix) ou um ator por API REST/`curl` ou WebSocket genérico (outro servidor). Testar tempo real com um cliente só não testa.
 - **Servidor primeiro quando a hipótese é do servidor.** Um teste do servidor (ex.: ExUnit de canal, se for Phoenix) leva segundos; o simulador leva minutos.
-- **Um simulador por padrão em 16 GB.** Dois só com motivo escrito no brief. Nunca três.
+- **Um simulador por padrão em 16 GB.** Dois só com motivo escrito no brief. Nunca três em 16 GB; com mais RAM, a config decide (`references/03-simuladores-ios.md`).
 - **Prefixo `ceo-` em tudo que você cria; apague no fim.** Simuladores, vídeos inteiros, prints, traces, builds baixados. Ficam: testes implementados, `runs/patches/` e os clipes citados em `runs/keep/`. Os simuladores do desenvolvedor ficam.
 - **Plano antes de rodada longa, lotes durante.** O CEO delimita no plano; cada lote de ~45 min reporta só o delta.
 - **Nunca em produção, nunca com dado real.** Usuários de teste por papel; credencial só por variável de ambiente; token de produção nunca é copiado.
-- **Read-only é read-only.** Em repo marcado assim (config ou dono), nenhum arquivo, branch ou flow é escrito; relatório com patch sugerido.
+- **Read-only é read-only.** Em repo marcado assim (config ou dono), nada versionado muda: nenhum commit, branch ou arquivo rastreado. O que a rodada cria fica fora do git (`.git/info/exclude`, `references/00-brief-e-modos.md`) e a correção vai como patch e teste.
 - **Correção vem com teste implementado** (skill de TDD se houver; senão escreva o teste que falha primeiro, depois a correção): o teste que reproduz falha antes e passa depois, gravado no repo (fora do git quando read-only). "Correção sugerida" sem teste não é entrega.
 - **Um chat, os dois repos.** "Isso é do mobile" não é resposta: ache o repo irmão (`14`), leia `origin/main` dos dois, e um bug só está corrigido quando os dois lados concordam.
 - **Merge na main só depois da revisão contra tudo** (`14`): suíte inteira, `ceo-code-review`, PRs abertos, `ceo-deps`, contrato com o outro repo, CI verde, decisão do CEO fechada. Nunca force push, nunca com CI vermelho.

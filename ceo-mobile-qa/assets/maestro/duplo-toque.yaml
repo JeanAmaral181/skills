@@ -1,5 +1,5 @@
 # Duplo toque num botão que escreve dado (bug B01). Depois do flow, confira no servidor que existe UM registro.
-# maestro test -e APP_ID=<bundle> -e BUTTON="Enviar resposta" -e RESULT="Resposta enviada" duplo-toque.yaml
+# maestro test -e APP_ID=<bundle> -e USERNAME=$TEST_USER_ADMIN -e PASSWORD=$TEST_PASS_ADMIN -e BUTTON="Enviar resposta" -e RESULT="Resposta enviada" duplo-toque.yaml
 appId: ${APP_ID}
 ---
 - launchApp

@@ -33,7 +33,7 @@ test "join rejeitado sem token válido" do
            AppWeb.UserSocket |> socket("user:9", %{}) |> subscribe_and_join(AppWeb.RoomChannel, "room:1")
 end
 
-test "reconexão: join/3 recria o estado" do
+test "reconexão: join/3 recria o estado", %{a: a} do
   # derrubar o canal e entrar de novo
   Process.unlink(a.channel_pid); Process.exit(a.channel_pid, :kill)
   {:ok, reply, _} = AppWeb.UserSocket |> socket("user:1", %{user_id: 1}) |> subscribe_and_join(AppWeb.RoomChannel, "room:1", %{"last_seen_id" => 10})
