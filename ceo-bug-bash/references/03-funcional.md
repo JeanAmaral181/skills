@@ -57,6 +57,7 @@ Papel A muda, papel B vê (e vice-versa) sem matar o app. Sheet ou modal de resp
 - 500 é sempre bug: tamanho > coluna, `null` explícito, tipo errado, número que estoura a coluna.
 
 ## Pentest e estresse (só local)
+Roteiro completo de segurança, com comandos e IDs OWASP: `08-pentest-local.md`. Aqui ficam só os lembretes de rodada de retorno e estresse.
 - Nunca em produção; contas de teste só no banco local.
 - Rodada de retorno: copie os scripts do pentest anterior, troque a URL base e rode de novo. Relate o que foi corrigido, o que ainda vale e o que continua seguro; depois ataque só as superfícies novas.
 - Rate limiter que libera 127.0.0.1: teste com `X-Forwarded-For` no formato do proxy de produção.

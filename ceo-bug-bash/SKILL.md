@@ -1,6 +1,6 @@
 ---
 name: ceo-bug-bash
-description: "Bug bash exploratório em app mobile React Native/Expo com backend, incluindo o que o cliente acha feio (texto em inglês, moeda e plural errados, erro técnico na tela, layout quebrado com fonte grande). Roda sessões com missão e oráculo, prova cada bug e corrige o que é do time. Use quando pedirem \"caça bug\", \"teste pesado\", \"procura erro\", \"bug bash\", \"o que o cliente vai achar feio\" ou \"deixa o app redondo antes de soltar\". English: bug bash, exploratory testing, polish pass before release. Não use para reproduzir bug já relatado ou regressão de PR (ceo-mobile-qa), opinião de UX (ceo-ux) ou dependências (ceo-deps)."
+description: "Bug bash exploratório em app mobile React Native/Expo com backend, incluindo o que o cliente acha feio (texto em inglês, moeda e plural errados, erro técnico na tela, layout quebrado com fonte grande). Roda sessões com missão e oráculo, prova cada bug e corrige o que é do time. Use quando pedirem \"caça bug\", \"teste pesado\", \"procura erro\", \"bug bash\", \"o que o cliente vai achar feio\" ou \"deixa o app redondo antes de soltar\", \"testa a segurança\", \"pentest\", ou auditar dados esquisitos no banco (produção só leitura). English: bug bash, exploratory testing, polish pass before release. Não use para reproduzir bug já relatado ou regressão de PR (ceo-mobile-qa), opinião de UX (ceo-ux) ou dependências (ceo-deps)."
 compatibility: "Python 3 para o scanner estático; macOS com Simulador iOS para as sessões no app."
 ---
 
@@ -22,6 +22,7 @@ Nunca em produção nem com dado real. Servidor local com banco próprio, dados 
 Cada frente num subagente; só o simulador é um por vez (cabe num Mac de 16 GB).
 - **Estática (sem simulador):** `python3 scripts/ugly_scan.py <repo-mobile>` acha texto em inglês na UI, plural fixo, dinheiro sem pt-BR, data em inglês, erro técnico na tela. Depois um subagente lê o que o scanner não pega (`references/02-feio.md`, seção "o que ler no código").
 - **API (sem simulador):** BINMEN/VADER contra o servidor local (`references/03-funcional.md`, seção API). Duplo POST, campo vazio, outro usuário, valor extremo.
+- **Segurança (pentest local):** atacar o próprio app como pentester, `references/08-pentest-local.md`: mapear endpoints (código + HAR gravado), segredo no bundle, RLS, IDOR com a conta B no dado da conta A, função de admin com conta comum, mass assignment, rate limit, token depois do logout, o que sobra no aparelho. Cada achado com ID OWASP (MASVS, API Top 10), prova com token redigido e reteste que vira teste automático.
 - **Dados (sem simulador):** invariantes de regra de negócio como `SELECT` que lista quem viola (saldo salvo x calculado, um ativo por dono, status x data, job x estado), primeiro no banco local (`references/07-invariantes-de-dados.md`).
 - **Produção só leitura (com autorização do dono):** roteiro de auditoria em `references/07-invariantes-de-dados.md`, tudo em `SET TRANSACTION READ ONLY`. Achado de dado com causa no código vira bug de código.
 - **Simulador:** uma sessão por charter de `data/charters.csv`, em série no mesmo simulador, cada uma num subagente com o briefing `agents/hunter.md`.
@@ -30,7 +31,7 @@ Cada frente num subagente; só o simulador é um por vez (cabe num Mac de 16 GB)
 Missão escolhida por risco (SFDIPOT, `references/01-metodo.md`). Garbage-collector tour primeiro: abrir toda tela uma vez e tirar print. Cada suspeita passa por um oráculo FEW HICCUPPS nomeado e por RIMGEA antes de virar bug. Siga o dado até o servidor: a UI mostrar um registro não prova que o banco tem um.
 
 ### 4. Corrigir o que é seu
-Bug reproduzido ganha teste que falha antes e passa depois (com a skill de TDD, se houver; senão escreva o teste, veja falhar, corrija, veja passar), correção mínima, suíte, revisão do diff (subagente revisor ou `ceo-code-review`, se instalados; senão releia o diff inteiro procurando efeito colateral fora do bug), PR com antes e depois. Feio também é corrigido, mas só na região do defeito: não mexa em layout, espaçamento ou componente vizinho que não estava quebrado. O que muda produto ou regra de negócio vira pergunta ao CEO, não correção.
+Bug reproduzido ganha teste que falha antes e passa depois (com a skill de TDD, se houver; senão escreva o teste, veja falhar, corrija, veja passar), correção mínima, suíte, revisão do diff (subagente revisor ou `ceo-code-review`, se instalados; senão releia o diff inteiro procurando efeito colateral fora do bug), antes e depois no relatório. PR só se o usuário pedir; sem pedido, a correção fica em branch local. Feio também é corrigido, mas só na região do defeito: não mexa em layout, espaçamento ou componente vizinho que não estava quebrado. O que muda produto ou regra de negócio vira pergunta ao CEO, não correção.
 
 ### 5. Aprender
 Ao fechar a rodada, acrescente em `.ceo/aprendizados.md` do repo do app (nunca na pasta da skill, que é sobrescrita no update): padrões de bug que renderam (com onde procurar da próxima vez), falsos positivos, atalhos de ambiente, charters novos. Se um tipo de defeito apareceu 2 vezes, ele vira regra do projeto (grep ou lint em `.ceo/` ou no CI do app; o `ugly_scan.py` instalado é sobrescrito no update, então regra que serve a qualquer app vira sugestão ao usuário, descrita sem nenhum dado do projeto; não abra PR em repo público por conta própria) ou charter novo nas notas do projeto. É assim que a rodada seguinte melhora.
@@ -58,4 +59,5 @@ Ao fechar a rodada, acrescente em `.ceo/aprendizados.md` do repo do app (nunca n
 | Escrever bug e relatório | `04-relatorio.md` |
 | Briefing de subagente de sessão | `agents/hunter.md` |
 | Invariantes de dados e auditoria de produção só leitura | `references/07-invariantes-de-dados.md` |
+| Segurança: pentest local, IDOR, segredo no bundle, RLS, JWT | `references/08-pentest-local.md` |
 | Fontes de tudo | `references/_pesquisa.md` |
