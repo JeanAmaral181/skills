@@ -18,6 +18,8 @@ Conta quantos arquivos de produção (testes fora) importam cada lib de terceiro
 
 Regra (phxagents Iron Law 20, vale para qualquer stack): **encapsule a API de lib de terceiro num módulo seu.** Padrões: Adapter, Repository, Anti-corruption layer. O ACL custa uma camada a mais e não deve ter regra de negócio.
 
+O wrapper só reduz acoplamento se for **profundo** (Ousterhout, *A Philosophy of Software Design*, caps. 4, 5 e 7; a aplicação a libs é extensão): interface no vocabulário do app, escondendo tipos, erros e configuração da lib. Wrapper que repassa a API da lib 1 para 1, ou devolve o tipo dela, é raso: a lib continua espalhada pelos chamadores e a troca segue cara. Pergunta para cada wrapper: se a lib mudar, algum arquivo fora dele muda?
+
 Exemplos de como ler o resultado:
 - mobile: lib de bottom sheet ou de toast importada direto em dezenas de arquivos. Um wrapper `Sheet` e um `toast()` próprios reduzem cada troca futura a um arquivo.
 - server: lib de auth ou cliente HTTP em poucos arquivos é aceitável; vale centralizar o cliente HTTP num módulo com timeout e retry configurados.

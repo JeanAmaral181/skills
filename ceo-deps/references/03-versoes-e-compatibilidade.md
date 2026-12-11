@@ -21,7 +21,7 @@ O `expo_check.py` roda sem instalar nada. Sem `node_modules`, baixe o arquivo do
 | Check | Significa | Correção |
 |---|---|---|
 | `AutolinkingDependencyDuplicatesCheck` "Found duplicates for X" | duas versões do mesmo módulo nativo; build nativo só aceita uma | `npm why X` (ou `pnpm why --depth=10`, `yarn why`, `bun pm why`) para achar quem puxa; alinhar o range no package.json; `npm dedupe`/`pnpm dedupe`/`yarn dedupe`; se nada resolver, override temporário |
-| `HermesV1VersionCheck` | expo 55, 56 ou 57 abaixo de 57.0.9 com Hermes V1 tem regressão de memória | `npx expo install expo@^57.0.9 --fix` (57.0.9 leva o RN a 0.86.2) |
+| `HermesV1VersionCheck` | expo 55, 56 ou 57 abaixo de 57.0.9 com Hermes V1 tem regressão de memória | no 57: `npx expo install expo@^57.0.9 --fix` (57.0.9 leva o RN a 0.86.2); no 55 ou 56 é troca de SDK, decisão do CEO (`09-execucao-segura.md`) |
 | `InstalledDependencyVersionCheck` "Minor/Patch version mismatches" | pacote fora do range do SDK | `npx expo install --fix`; exceção intencional vai em `expo.install.exclude` |
 | `DependencyVersionOverrideCheck` | override quebrando a cadeia expo, @expo/cli, metro | remover o override |
 | `ReactNativeDirectoryCheck` | lib `unmaintained` ou sem New Architecture | trocar a lib (vira decisão do CEO se for central) |

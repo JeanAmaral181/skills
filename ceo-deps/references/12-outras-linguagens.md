@@ -20,7 +20,7 @@ Transversal (qualquer stack): `osv-scanner scan -r .`, `trivy fs`, `syft` (SBOM 
 Avisos:
 - **Go:** `govulncheck` em JSON/SARIF sai sempre 0; no CI trate o resultado.
 - **Gradle/Maven:** Dependency-Check por CPE tem falso positivo; mantenha arquivo de supressão.
-- **CocoaPods:** trunk read-only a partir de 2026-12-02. App com pods novos precisa planejar SPM.
+- **CocoaPods:** trunk read-only desde 2026-12-02 (data anunciada; confira em https://blog.cocoapods.org). App com pods novos precisa planejar SPM.
 - **.NET 10:** o comando é `dotnet package list`; no 9 ou anterior, `dotnet list package`.
 
 Para revisão de código nessas linguagens (não de dependências), a `ceo-code-review` tem guias por linguagem.

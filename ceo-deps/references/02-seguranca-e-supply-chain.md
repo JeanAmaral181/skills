@@ -31,7 +31,7 @@ Lê `mix.lock`, `bun.lock`, `package-lock.json` e `pnpm-lock.yaml` (ignorando lo
 
 Fontes: `https://osv.dev/list?ecosystem=Hex&q=<pacote>` (ou `ecosystem=npm`), `https://github.com/advisories?query=ecosystem%3Aerlang+<pacote>` e a página de advisories do pacote no hex.pm. Para cada CVE, anote a versão corrigida e se cabe no requisito atual do `mix.exs`/`package.json` (update seguro) ou exige major (decisão).
 
-Num servidor Phoenix típico, essa checagem costuma achar advisories em várias libs da lista acima ao mesmo tempo, quase sempre corrigidos dentro dos requisitos atuais do `mix.exs` (basta `mix deps.update`). Uma auditoria que só tenta `mix hex.audit` e para deixa tudo isso de fora: `hex.audit` só olha pacotes retirados, não CVEs.
+Num servidor Phoenix típico, essa checagem costuma achar advisories em várias libs da lista acima ao mesmo tempo, quase sempre corrigidos dentro dos requisitos atuais do `mix.exs` (basta `mix deps.update`). Uma auditoria que só tenta `mix hex.audit` e para pode deixar parte disso de fora: `hex.audit` mostra pacotes retirados e os advisories publicados no Hex, e a base de advisories desta checagem pode ter itens que o Hex ainda não marcou. Rode as duas.
 
 Regras:
 - **Não use `npm audit fix --force`.** A própria doc avisa que pode instalar major. Corrija com upgrade dirigido e verificação.

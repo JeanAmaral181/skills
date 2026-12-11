@@ -13,7 +13,7 @@ Sempre numa branch nova (`deps/<data>-<assunto>`), um assunto por commit:
 | Correção | Comando |
 |---|---|
 | Alinhar pacotes ao SDK do Expo | `npx expo install --fix` |
-| Patch de SDK com bug conhecido (ex.: Hermes) | `npx expo install expo@^57.0.9 --fix` |
+| Patch dentro do mesmo SDK com bug conhecido (ex.: Hermes no 57 abaixo de 57.0.9) | `npx expo install expo@^57.0.9 --fix`; no 55 ou 56 isso é troca de SDK: decisão do CEO |
 | Remover lockfile do gerenciador que não é usado | apagar o lockfile extra, reinstalar com o gerenciador oficial |
 | Deduplicar | `npm dedupe` / `pnpm dedupe` / `yarn dedupe` |
 | Patch e minor dentro do range | `npm update <pkg>`; `mix deps.update <pkg>` |

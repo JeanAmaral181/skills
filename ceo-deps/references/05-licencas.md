@@ -15,7 +15,7 @@ Lê `node_modules/*/package.json` e `deps/*/hex_metadata.config`. Sem install, u
 |---|---|---|
 | allow | MIT, BSD-2/3, ISC, Apache-2.0, 0BSD, Unlicense, CC0, CC-BY | Permissivas; exigem só manter aviso e NOTICE |
 | review | MPL-2.0 (no app), EPL, CDDL, BSD-4, BUSL/Elastic (no app), licença desconhecida | Copyleft fraco ou termos fora do padrão |
-| deny | AGPL e SSPL em SaaS; GPL e LGPL em app de loja; CC-BY-NC sempre | AGPL §13 obriga oferecer o fonte a quem usa pela rede; a FSF considera os termos da App Store incompatíveis com a GPL (caso GNU Go, 2010); LGPL exige permitir relink e o iOS costuma linkar estático |
+| deny | AGPL, SSPL, BUSL e Elastic em SaaS; GPL e LGPL em app de loja; CC-BY-NC sempre | AGPL §13 obriga oferecer o fonte a quem usa pela rede; a FSF considera os termos da App Store incompatíveis com a GPL (caso GNU Go, 2010); LGPL exige permitir relink e o iOS costuma linkar estático |
 
 Expressão com OR (`MIT OR GPL-3.0`) vale a opção mais permissiva. Sem licença declarada é review, nunca allow.
 

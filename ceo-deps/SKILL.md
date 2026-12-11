@@ -28,7 +28,7 @@ Com subagentes, um por repo com o briefing de `agents/repo-auditor.md`.
 | Segurança e supply chain | `references/02-seguranca-e-supply-chain.md` | `scripts/lock_audit.py`, audit do gerenciador, `mix hex.audit`, `mix deps.audit`; sem rede, advisories pela web |
 | Versões e compatibilidade | `references/03-versoes-e-compatibilidade.md` | `scripts/expo_check.py`, `npx expo-doctor`, `mix hex.outdated` |
 | Duplicadas e sem uso | `references/04-duplicadas-e-sem-uso.md` | `scripts/deps_scan.py`, knip, `mix deps.unlock --check-unused` |
-| Licenças | `references/05-licencas.md` | `scripts/deps_scan.py --context saas|mobile` |
+| Licenças | `references/05-licencas.md` | `scripts/deps_scan.py --context saas\|mobile` |
 | Arquitetura e acoplamento | `references/06-arquitetura-e-acoplamento.md` | `scripts/deps_scan.py`, `mix xref` |
 | Serviços externos | `references/07-servicos-externos.md` | leitura do código de clientes HTTP |
 | Ciclo de vida e bots | `references/08-ciclo-de-vida-e-bots.md` | `assets/renovate.json`, `assets/dependabot.yml` |
@@ -43,7 +43,7 @@ Para achar o comando certo: `python3 scripts/search.py "<tema>"` (105 checks, 31
 `references/10-verificacao-sem-build-local.md`: escada do mais leve ao mais pesado. Se `.ceo/config.md` diz que a máquina não aguenta build nativo (ou não há config e ela tem pouca RAM), build nativo só na nuvem (EAS) e o app vai para o simulador com `eas build:run`. Elixir verifica no CI. Sem verificação, a correção não está pronta, e o relatório diz isso.
 
 ### 5. Relatório
-`references/11-relatorio-ceo.md` e `assets/report-template.md`. Passe por `python3 scripts/lint_report.py -` antes de entregar e, com subagente, por `agents/report-reviewer.md`.
+`references/11-relatorio-ceo.md` e `assets/report-template.md`. Passe por `python3 scripts/lint_report.py - --max-words 400` (250 com um repo só) antes de entregar e, com subagente, por `agents/report-reviewer.md`.
 
 ## Regras duras
 

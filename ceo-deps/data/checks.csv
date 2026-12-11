@@ -76,7 +76,7 @@ XL15,java-gradle,Não usado,./gradlew buildHealth,unused; transitiva usada; api/
 XL16,java-maven,Não usado,mvn dependency:analyze -DfailOnWarning=true,unused declared; used undeclared,medium,https://maven.apache.org/plugins/maven-dependency-plugin/analyze-mojo.html
 XL17,java-gradle,Lockfile,./gradlew dependencies --write-locks,sem gradle.lockfile (pré-requisito do OSV),medium,https://docs.gradle.org/current/userguide/dependency_locking.html
 XL18,swift,Vulnerabilidade,trivy fs --scanners vuln .,GHSA em Package.resolved e Podfile.lock,high,https://trivy.dev/docs/dev/coverage/language/swift/
-XL19,swift-cocoapods,Desatualizado e abandono,pod outdated,pods desatualizados; trunk read-only em 2026-12-02,medium,https://blog.cocoapods.org
+XL19,swift-cocoapods,Desatualizado e abandono,pod outdated,pods desatualizados; trunk read-only desde 2026-12-02,medium,https://blog.cocoapods.org
 XL20,ruby,Vulnerabilidade,bundle-audit check --update --format json,gems vulneráveis; fontes http:// e git://,high,https://github.com/rubysec/bundler-audit
 XL21,rust,Vulnerabilidade,cargo audit,advisories RustSec no Cargo.lock,high,https://docs.rs/crate/cargo-audit/latest
 XL22,rust,Política completa,cargo deny check,advisories; duplicadas; licenças; sources,high,https://embarkstudios.github.io/cargo-deny/checks/index.html
