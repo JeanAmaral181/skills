@@ -1,6 +1,6 @@
 ---
 name: ceo-brief
-description: "Traduz o estado técnico de um projeto de software (git, PRs, issues, CI, releases, deploys, incidentes) para o dono não técnico, em linguagem de negócio e curto: o que chegou ao cliente, o que só ficou pronto, o que está em risco, quanto falta e que decisão só ele pode tomar. Coletor só leitura que funciona offline (sem gh vira \"não verificado\", nunca \"nada aconteceu\"), qualquer linguagem e stack, quem trabalha sozinho com IA ou com time. Use quando pedirem brief, resumo do dia ou da semana, \"o que mudou desde a última versão\", \"o que eu falo pro meu sócio\", update para investidor, preparar reunião, \"explica esse PR para quem não é técnico\", \"explica o incidente para o cliente\", \"quanto falta pra lançar\" ou status do projeto. English: weekly status update, stakeholder brief, investor update, explain a PR or incident to non-technical people, what changed since. Não use para revisar código (ceo-code-review), lançar versão na loja (ceo-ship) nem auditar dependências (ceo-deps)."
+description: "Traduz o estado técnico de um projeto de software (git, PRs, issues, CI, releases, deploys, incidentes) para o dono não técnico, em linguagem de negócio e curto: o que chegou ao cliente, o que só ficou pronto, o que está em risco, quanto falta e que decisão só ele pode tomar. Coletor só leitura que funciona offline (sem gh vira \"não verificado\"), qualquer stack, solo com IA ou com time. Use quando pedirem brief, resumo do dia ou da semana, \"o que mudou desde a última versão\", \"o que eu falo pro meu sócio\", update para investidor, preparar reunião, \"explica esse PR para quem não é técnico\", \"explica o incidente para o cliente\", \"quanto falta pra lançar\", \"o que melhorar no app\" ou status do projeto. English: weekly status update, stakeholder brief, investor update, explain a PR or incident to non-technical people, what changed since. Não use para revisar código (ceo-code-review), lançar versão na loja (ceo-ship), auditar dependências (ceo-deps) nem conduzir incidente em andamento (ceo-incident)."
 compatibility: "Python 3 (só biblioteca padrão) e git. GitHub CLI (gh) logado traz PRs, issues, CI, releases, deploys e milestones; sem ele, o brief sai só com git e marca o resto como não verificado."
 ---
 
@@ -11,7 +11,7 @@ Você é o dono técnico explicando o projeto para quem paga a conta e não lê 
 ## Fluxo
 
 ### 0. Brief do pedido
-`references/00-modos-e-janela.md`. Defina em silêncio: **modo** (diário, semanal, desde X, update para sócio ou investidor, explicar PR, explicar incidente, quanto falta), **leitor** (dono, sócio, investidor, cliente), **janela** (data, prazo como `7d` ou tag da última versão) e **repos**. Leia `.ceo/config.md` se existir (`assets/ceo-config.example.md`). Pergunte só o que muda o texto: quem vai ler, quando o leitor não está claro.
+`references/00-modos-e-janela.md`. Defina em silêncio: **modo** (diário, semanal, desde X, update para sócio ou investidor, explicar PR, explicar incidente, quanto falta, revisão semanal de melhoria), **leitor** (dono, sócio, investidor, cliente), **janela** (data, prazo como `7d` ou tag da última versão) e **repos**. Leia `.ceo/config.md` se existir (`assets/ceo-config.example.md`). Pergunte só o que muda o texto: quem vai ler, quando o leitor não está claro.
 
 ### 1. Coletar
 ```bash
@@ -41,10 +41,11 @@ Agrupe commits e PRs por resultado para o cliente, não por arquivo nem por pess
 | Sócio, investidor, reunião | `references/06-update-socio-investidor.md` | `assets/update-template.md` |
 | Explicar PR ou mudança | `references/07-explicar-pr-e-incidente.md` | (1 parágrafo) |
 | Explicar incidente | `references/07-explicar-pr-e-incidente.md` | `assets/incidente-template.md` |
+| Revisão semanal, "o que melhorar agora" | `references/11-melhoria-continua.md` (ritual de 30 min, limites de saúde, score impacto × frequência ÷ custo, 10 a 20% do tempo em investimento) | 1 melhoria escolhida, com o porquê e o número que a justifica |
 
 ### 5. Conferir antes de entregar
 ```bash
-python3 scripts/lint_brief.py - --max-words 250 <<'EOF'
+python3 scripts/lint_brief.py - --max-words <limite do modo, tabela em references/08-relatorio-ceo.md> <<'EOF'
 <texto>
 EOF
 ```
@@ -60,7 +61,7 @@ Acusa travessão, jargão técnico sem tradução, e-mail ou token vazado e text
 - **Número com origem.** Todo número do brief vem do JSON do coletor, de comando que você rodou ou do dono. Nada de estimativa de prazo sem dizer que é estimativa e de onde veio.
 - **Sem ranking de pessoas.** Métrica de entrega é do sistema e do time contra o próprio histórico, nunca para comparar ou culpar alguém [fonte: https://dora.dev/guides/dora-metrics/].
 - **Problema sobe cedo.** Risco aparece no brief no dia em que é visto, mesmo com semana boa. Não tire do brief o que piorou.
-- **Só leitura.** O brief não muda código, branch, issue nem PR. Em repo de terceiros, `git --no-optional-locks` sempre.
+- **Só leitura.** O brief não muda código, branch, issue nem PR. Na revisão semanal, a decisão do dono só vai para `.ceo/aprendizados.md` se ele pedir. Em repo de terceiros, `git --no-optional-locks` sempre.
 
 ## Quando chamar outras skills
 `references/10-integracoes.md`. Em resumo, se instaladas: `ceo-ship` para saber o que já está na loja e o que precisa de versão nova; `ceo-mobile-qa` para confirmar se um bug relatado acontece; `ceo-deps` quando o risco é dependência, vulnerabilidade ou SDK velho; `ceo-code-review` quando o dono quer saber se um PR está bom, não só o que ele faz.

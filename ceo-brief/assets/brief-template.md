@@ -8,7 +8,7 @@
 - <resultado para o cliente> (#<PR>)
 
 ## Pronto, ainda não chegou
-- <resultado> · falta: <deploy | versão na loja | revisão da loja>
+- <resultado> · falta: <ir para o ar | versão na loja | revisão da loja>
 
 ## Riscos
 - **<Risco em 3 palavras>:** <o que pode acontecer com o cliente>. <o que está sendo feito>.

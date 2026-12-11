@@ -11,6 +11,7 @@ Curto, de dono técnico para dono do negócio. Modelos em `assets/`.
 | Update sócio ou investidor | 300 |
 | Explicar PR | 120 |
 | Explicar incidente | 200 |
+| Revisão semanal de melhoria | 200 |
 
 Rode `scripts/lint_brief.py` com o limite do modo. Ele acusa travessão, jargão da tabela de `references/04-escrever-para-leigo.md`, e-mail, token e texto longo.
 
