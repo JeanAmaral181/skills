@@ -1,6 +1,6 @@
 # Componentes premium
 
-"App premium" não é efeito. É o componente certo para o tempo certo, com todos os estados desenhados e motion que responde ao usuário. A tabela-base é `data/components.csv` (C01 a C15). Consulte com `python3 scripts/search.py "<tema>" --domain components`.
+"App premium" não é efeito. É o componente certo para o tempo certo, com todos os estados desenhados e motion que responde ao usuário. A tabela-base é `data/components.csv` (C01 a C20). Consulte com `python3 scripts/search.py "<tema>" --domain components`.
 
 ## Todo componente proposto traz os estados
 

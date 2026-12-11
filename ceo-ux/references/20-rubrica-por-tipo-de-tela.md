@@ -1,22 +1,23 @@
 # Rubrica por tipo de tela
 
-Toda tela é de um ou dois tipos. Cada tipo tem os erros que sempre aparecem. Antes de opinar, classifique a tela e passe pela lista do tipo: é isso que faz a análise sair completa na primeira vez, sem o CEO ter que apontar o que faltou. A base consultável é `data/screen-checks.csv` (SC01 a SC34, cada linha com fonte): `python3 scripts/search.py "<tema>" --domain screen-checks`.
+Toda tela é de um ou dois tipos. Cada tipo tem os erros que sempre aparecem. Antes de opinar, classifique a tela e passe pela lista do tipo: é isso que faz a análise sair completa na primeira vez, sem o CEO ter que apontar o que faltou. A base consultável é `data/screen-checks.csv` (SC01 a SC50, cada linha com fonte): `python3 scripts/search.py "<tema>" --domain screen-checks`.
 
 ## Classifique primeiro
 
 | Tipo | Como reconhecer | Checks | Referência complementar |
 |---|---|---|---|
-| **Formulário** | campos para preencher e um botão de envio | SC01 a SC07 | erros: SC05; toggles: SC07 |
+| **Formulário** | campos para preencher e um botão de envio | SC01 a SC07, SC48 | erros: SC05; toggles: SC07 |
 | **Tabela / painel de dados** | linhas e colunas, filtros, totais | SC08 a SC12, mais `19-navegacao-e-densidade.md` e `nav_audit.py` | dashboard: SC13 a SC15 |
-| **Dashboard / métricas** | números grandes, gráficos, período | SC13 a SC15 | `dataviz` quando for construir o gráfico |
-| **Lista / feed / cards** | itens repetidos, scroll | SC20, SC21, SC16, SC17 | mobile: `06-componentes-premium.md` (loading, empty) |
-| **Detalhe / ficha** | um item, suas propriedades, ações | SC18, SC19 (ações destrutivas), SC30, SC31 | |
+| **Dashboard / métricas** | números grandes, gráficos, período | SC13 a SC15, SC40 | `dataviz` quando for construir o gráfico |
+| **Lista / feed / cards** | itens repetidos, scroll | SC20, SC21, SC16, SC17, SC42, SC47 | mobile: `06-componentes-premium.md` (loading, empty) |
+| **Detalhe / ficha** | um item, suas propriedades, ações | SC18, SC19 (ações destrutivas), SC30, SC31, SC45 | |
 | **Busca e filtros** | campo de busca, chips, facetas | SC22, SC23, H23 | |
-| **Navegação** | tab bar, menu, breadcrumb, header | SC24 a SC28, H21 a H25 | `19` para abas e camadas |
+| **Navegação** | tab bar, menu, breadcrumb, header | SC24 a SC28, SC35, SC36, SC44, H21 a H25 | `19` para abas e camadas |
 | **Modal / diálogo** | sobreposição que bloqueia | SC18, SC19 | |
 | **Estado vazio / carregando / erro** | sem dado, spinner, falha | SC16, SC17, SC29, SC05 | `06` |
 | **Onboarding / primeiro uso** | tutorial, permissões | SC32, SC33 | |
 | **Configurações** | lista de opções e toggles | SC34, SC07 | |
+| **Todas as telas** | texto, número, toque e espaço valem em qualquer tipo | SC37, SC38, SC39, SC41, SC43, SC46, SC49, SC50 | `visual/tipografia-e-oficio.md` |
 
 Uma tela de auditoria financeira, por exemplo, é **tabela + navegação + busca e filtros**: três listas, não uma.
 
@@ -25,7 +26,7 @@ Uma tela de auditoria financeira, por exemplo, é **tabela + navegação + busca
 1. Classifique (um ou dois tipos) e escreva isso no brief, não no relatório.
 2. Rode cada check do tipo contra o que está na tela ou no código. Cada violação vira achado com `arquivo:linha` ou `[tela: X]` e o id do check (`SC08`), que já carrega a fonte.
 3. O que passou não entra no relatório. "Formulário em uma coluna, ok" é ruído.
-4. Severidade: perde dado ou bloqueia a tarefa (SC04, SC17, SC19 com destrutivo como padrão) é P1; custa cliques ou leitura (SC02, SC08, SC13) é P2; polimento (SC12, SC28) é P3.
+4. Severidade: perde dado ou bloqueia a tarefa (SC04, SC17, SC19 com destrutivo como padrão) é P0; erro frequente ou acessibilidade que exclui é P1; custa cliques ou leitura (SC02, SC08, SC13) é P2; polimento (SC12, SC28) é P3. Mesma escala de `04-heuristicas-e-rubrica.md`.
 
 ## O que o check não cobre
 

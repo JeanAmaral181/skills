@@ -9,6 +9,7 @@ sys.path.insert(0, SCRIPTS)
 import contrast  # noqa: E402
 import lint_report  # noqa: E402
 import map_routes  # noqa: E402
+import oklch  # noqa: E402
 import search  # noqa: E402
 
 EXPO_APP = {
@@ -244,3 +245,20 @@ def test_screen_checks_have_sources_and_cover_core_types():
     assert len(rows) >= 30
     assert all(r["source"].startswith("http") for r in rows)
     assert {"formulario", "tabela", "dashboard", "vazio", "modal", "lista", "busca", "navegacao", "feedback"} <= {r["screen_type"] for r in rows}
+
+
+def test_oklch_known_value_and_round_trip():
+    big_l, chroma, hue = oklch.hex_to_oklch("#FF0000")
+    assert abs(big_l - 0.628) < 0.002 and abs(chroma - 0.2577) < 0.002 and abs(hue - 29.23) < 0.1
+    for color in ("#E8792B", "#14161A", "#808080", "#FFFFFF"):
+        assert oklch.oklch_to_hex(*oklch.hex_to_oklch(color)) == color
+
+
+def test_oklch_ramp_and_gradient_stay_in_gamut():
+    tints = oklch.ramp("#E8792B", 9)
+    assert len(tints) == 9 and tints[0] != tints[-1]
+    lightness = [oklch.hex_to_oklch(c)[0] for c in tints]
+    assert lightness == sorted(lightness, reverse=True)
+    stops = oklch.gradient("#0000FF", "#FFFF00", 5)
+    assert stops[0] == "#0000FF" and stops[-1] == "#FFFF00"
+    assert all(len(c) == 7 and c.startswith("#") for c in stops)

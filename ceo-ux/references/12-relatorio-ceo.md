@@ -18,11 +18,12 @@ Curto, de dono para CEO. Se der para dizer em 5 linhas, são 5 linhas. O modelo 
   - ajuste: 150
   - proposta: 350 (padrão do lint)
   - análise com mapa do app: 450
+  - auditoria de um fluxo ou tela: 700, em tabela por prioridade, cobrindo cada lei ou heurística que se aplica
 
   Se o CEO pedir relatório completo, suba o limite e mantenha o resto das regras. Estourou? Corte antes de entregar, começando pelo que o CEO já sabe.
 - **Nenhuma seção de "metodologia", "arquivos lidos", "ferramentas" ou "próximos passos genéricos".** A evidência mora dentro de cada achado.
 - **O mapa entra só se o CEO pediu para entender o app.** Num pedido de proposta ou ajuste, ele fica fora.
-- Nenhum travessão e nenhum jargão (`lint_report.py`).
+- Nenhum travessão e nenhum jargão (`lint_report.py`). Código interno de decisão (D13, ADR-4) só com o significado ao lado; API pelo nome (`GlassView` do `expo-glass-effect`), nunca "vidro nativo" solto.
 
 ## Onde entregar
 

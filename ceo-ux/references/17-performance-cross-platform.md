@@ -32,7 +32,7 @@ A proposta que só roda lisa num iPhone Pro não é proposta. O Android médio d
 ## Regras para a proposta
 
 1. **Toda proposta tem a coluna "Android":** o que muda e o que é omitido. "Igual" só quando é mesmo igual.
-2. **Nada de blur em lista no Android.** Nem `BlurView`, nem `backdrop-filter`. Em um header fixo, com `experimentalBlurMethod` só em aparelho forte, ou cor sólida.
+2. **Nada de blur em lista no Android.** Nem `BlurView`, nem `backdrop-filter`. Em um header fixo, com `BlurTargetView` + `blurMethod` (o antigo `experimentalBlurMethod` foi substituído) só em aparelho forte, ou cor sólida. Detalhe em `references/visual/vidro-e-blur.md`.
 3. **Lista grande = FlashList (ou FlatList com `getItemLayout`), item memoizado, imagem com tamanho certo.** Proposta de card com 3 animações por item é vetada para lista; vale para o item em foco.
 4. **Animações fora da JS thread.** Reanimated (`useAnimatedStyle`, layout animations, CSS animations) ou nativo. `Animated` com `useNativeDriver: false` para layout é jank certo no Android.
 5. **Meça em release build.** Dev build é 2 a 5x mais lento. `eas build --profile preview` e um aparelho ou emulador com `-memory 1536` (quando houver Android).

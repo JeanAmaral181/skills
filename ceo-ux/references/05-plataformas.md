@@ -35,7 +35,7 @@ Fonte: https://developer.apple.com/documentation/technologyoverviews/adopting-li
   - `opacity: 0` quebra o efeito.
   - https://docs.expo.dev/versions/latest/sdk/glass-effect/
 - `@callstack/liquid-glass`: `LiquidGlassView`. Exige RN 0.80 ou maior e Xcode 26, não roda no Expo Go.
-- Fallback: `expo-blur` no iOS antigo. No Android, blur eficiente só existe a partir do 12. Abaixo disso, use fundo sólido.
+- Fallback: `expo-blur` no iOS antigo. No Android, blur eficiente só existe a partir do 12 (API 31), e o `expo-blur` exige `BlurTargetView` + `blurMethod` (`references/visual/vidro-e-blur.md`). Abaixo disso, use fundo sólido.
 
 **Padrão de código:**
 ```tsx

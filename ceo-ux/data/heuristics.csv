@@ -26,3 +26,18 @@ H24,Rotulo de aba curto,Navegacao,all,Aba com mais de 2 palavras ou com termo in
 H25,Aba vazia nao ocupa espaco,Navegacao,all,Aba com contagem 0 sem motivo visivel para existir; aba que nunca tem conteudo para o usuario atual,P3,https://www.nngroup.com/articles/tabs-used-right/
 H26,Coluna que nao varia vira filtro ou cabecalho,Densidade,web,Coluna de status ou motivo com o mesmo valor em todas as linhas visiveis; badge repetido linha a linha,P2,https://www.nngroup.com/articles/tabs-used-right/
 H27,Icone de alerta com legenda,Densidade,all,Icone de aviso ao lado do nome sem tooltip legenda ou coluna que explique o que significa,P2,https://www.nngroup.com/articles/ten-usability-heuristics/
+H28,Lei de Jakob,Laws of UX,all,Padrao proprio onde o usuario espera o da plataforma (voltar; aba; busca; swipe),P2,https://lawsofux.com/jakobs-law/
+H29,Lei de Miller (fragmentar),Laws of UX,all,Codigo; telefone; CPF ou lista longa sem agrupamento em blocos,P3,https://lawsofux.com/millers-law/
+H30,Lei de Tesler,Laws of UX,all,Complexidade empurrada ao usuario (campo que o app poderia inferir; formato imposto),P2,https://lawsofux.com/teslers-law/
+H31,Lei de Postel,Laws of UX,all,Campo recusa formato valido (CPF com ponto; telefone com espaco; data com barra),P2,https://lawsofux.com/postels-law/
+H32,Efeito Von Restorff,Laws of UX,all,Dois ou mais elementos competindo como destaque; destaque so por cor,P3,https://lawsofux.com/von-restorff-effect/
+H33,Estetica-usabilidade,Laws of UX,all,Problema de uso escondido por visual bonito no teste,P3,https://lawsofux.com/aesthetic-usability-effect/
+H34,Regra do pico-fim,Laws of UX,all,Fim do fluxo principal sem confirmacao clara ou com erro tecnico,P2,https://lawsofux.com/peak-end-rule/
+H35,Posicao serial,Laws of UX,all,Acao principal no meio da lista ou da barra de abas,P3,https://lawsofux.com/serial-position-effect/
+H36,Gradiente de meta,Laws of UX,all,Fluxo longo sem progresso visivel,P3,https://lawsofux.com/goal-gradient-effect/
+H37,Principio de Pareto,Laws of UX,all,Tela que da o mesmo peso a tarefa de 80% e a de 5% do uso,P2,https://lawsofux.com/pareto-principle/
+H38,Navalha de Occam,Laws of UX,all,Elemento ou passo que nao muda nenhuma decisao do usuario,P3,https://lawsofux.com/occams-razor/
+H39,Gestalt: proximidade e regiao comum,Gestalt,all,Espaco igual entre itens de grupos diferentes; rotulo mais perto do campo errado,P2,https://www.nngroup.com/articles/gestalt-proximity/
+H40,Gestalt: semelhanca,Gestalt,all,Mesmo estilo para coisas diferentes (link e texto; botao e chip),P2,https://www.nngroup.com/articles/gestalt-similarity/
+H41,Gestalt: continuidade e fechamento,Gestalt,all,Carrossel sem item cortado na borda; alinhamento quebrado no meio da lista,P3,https://www.interaction-design.org/literature/topics/gestalt-principles
+H42,Lei de Weber (diferenca percebida),Psicofisica,all,Hierarquia com tamanhos ou pesos quase iguais; mudanca grande demais de uma vez no redesenho,P3,https://en.wikipedia.org/wiki/Just-noticeable_difference

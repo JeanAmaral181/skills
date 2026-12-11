@@ -1,6 +1,6 @@
 # Motion e micro-interações
 
-Movimento é o que separa o app que "parece premium" do que "parece template". Mas movimento sem regra vira ruído e jank. Esta referência diz **o que** animar, **quanto** e **com qual API em cada plataforma**. O catálogo consultável está em `data/motion-patterns.csv` (MO01 a MO45): `python3 scripts/search.py "ícone de aba pulsar"`.
+Movimento é o que separa o app que "parece premium" do que "parece template". Mas movimento sem regra vira ruído e jank. Esta referência diz **o que** animar, **quanto** e **com qual API em cada plataforma**. O catálogo consultável está em `data/motion-patterns.csv` (MO01 a MO70; auditoria, padrões novos e receitas em `visual/motion-catalogo.md`): `python3 scripts/search.py "ícone de aba pulsar"`.
 
 ## Princípios (valem nas três plataformas)
 
@@ -49,7 +49,7 @@ Oráculo: arrastar 20 px e soltar volta ao detent (não fecha); arrastar rápido
 |---|---|---|
 | iOS 18+ | `.navigationTransition(.zoom(sourceID:in:))` + `.matchedTransitionSource` (MO14): card vira detalhe | iOS 26 mantém; combine com `matchedGeometryEffect` dentro da mesma tela (MO13) |
 | Android | `SharedTransitionLayout` + `Modifier.sharedElement(rememberSharedContentState(key))` (MO29); predictive back com preview (MO30) | |
-| React Native | Reanimated layout animations: `entering={FadeInDown.duration(250)}`, `exiting`, `layout={LinearTransition.springify()}` (MO37, MO38); shared element (`sharedTransitionTag`) ainda experimental: não em produção (MO39); navegação nativa via `react-native-screens` (stack nativa) dá a transição do sistema | Expo Router `Stack` já usa a stack nativa; não reimplemente o push |
+| React Native | Reanimated layout animations: `entering={FadeInDown.duration(250)}`, `exiting`, `layout={LinearTransition.springify()}` (MO37, MO38); shared element (`sharedTransitionTag`): experimental até o Reanimated 4.7 (pin do SDK 58); ligado por padrão no 4.8, que exige dev build fora do pin (MO39, `references/visual/sistema-de-motion.md`); navegação nativa via `react-native-screens` (stack nativa) dá a transição do sistema | Expo Router `Stack` já usa a stack nativa; não reimplemente o push |
 
 ## Receita de implementação (React Native, o caso mais comum)
 

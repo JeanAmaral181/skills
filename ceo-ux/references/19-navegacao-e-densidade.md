@@ -17,7 +17,7 @@ col Motivo: Posse sem cobrança | Posse sem cobrança | Posse sem cobrança
 EOF
 ```
 
-`L1`, `L2`... são linhas de abas na ordem em que aparecem; `filters:` para chips que já são visualmente filtros; `col Nome:` para qualquer coluna cujos valores dê para ler no print. Ele não olha pixel; você transcreve, ele julga. Saída: regra, severidade, detalhe e correção, com o id da heurística (H21 a H27) e do anti-padrão (AN01 a AN05).
+`L1`, `L2`... são linhas de abas na ordem em que aparecem; `filters:` para chips que já são visualmente filtros; `col Nome:` para qualquer coluna cujos valores dê para ler no print. Ele não olha pixel; você transcreve, ele julga. Saída: regra, severidade, detalhe e correção, com o id da heurística (H21 a H27) e do anti-padrão (AN01 a AN07).
 
 ## Regras
 
@@ -47,7 +47,7 @@ Antes e depois esperados: 8 blocos acima da tabela viram 3 (título com período
 
 ## Estado selecionado: um tratamento só
 
-Dois controles de seleção na mesma tela (segmented control, abas, chips de filtro) com "selecionado" desenhado de jeito diferente parecem duas famílias de componente e fazem a de menor contraste parecer desligada.
+Dois controles de seleção na mesma tela (segmented control, abas, chips de filtro) com "selecionado" desenhado de jeito diferente parecem duas famílias de componente e fazem a de menor contraste parecer desligada (AN06; status pintando a superfície do ativo é AN07).
 
 - **Mesmo tipo, mesmo token.** Controles do mesmo tipo na mesma tela usam a mesma superfície de ativo, altura, raio, padding e cor de texto. Se os dois níveis precisam se distinguir (navegação em cima, conteúdo embaixo), a diferença vem do tipo de componente (segmented em cima, abas com sublinhado ou chips embaixo), nunca de uma tinta improvisada no mesmo componente.
 - **Cor de status vai num indicador pequeno.** Ponto, ícone ou contador com a cor semântica, mais o rótulo. Não pinte a superfície inteira do item ativo com a cor do status: cor não pode ser o único sinal (WCAG 1.4.1) e cada aba vira uma cor de ativo diferente.

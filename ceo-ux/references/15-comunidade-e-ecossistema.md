@@ -1,6 +1,6 @@
 # Comunidade e ecossistema
 
-Duas perguntas aparecem em quase toda proposta: "o pessoal gosta disso?" e "dá para construir isso hoje?". Este arquivo responde as duas com o que foi pesquisado em out/2026. Os dados consultáveis estão em `data/ui-libraries.csv`, `data/reference-apps.csv` (43 apps) e `data/market-sources.csv`.
+Duas perguntas aparecem em quase toda proposta: "o pessoal gosta disso?" e "dá para construir isso hoje?". Este arquivo responde as duas com o que foi pesquisado em out/2026. Os dados consultáveis estão em `data/ui-libraries.csv`, `data/reference-apps.csv` (55 apps) e `data/market-sources.csv`.
 
 ## 1. Voz da comunidade: como usar
 
