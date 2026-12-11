@@ -15,6 +15,15 @@ Consultado em 2026-11-14. Vale para app Expo com servidor próprio (exemplos com
 
 O app novo conta com o servidor novo; o servidor novo precisa aceitar o app velho, que segue nos aparelhos até atualizar. Por isso o servidor sobe primeiro e nunca quebra o contrato antigo no mesmo lançamento (campo). Falhou no passo 3 ou 4: pare, o app não sobe.
 
+## Mudança que precisa poder voltar
+
+Avançar é arriscado; voltar precisa ser seguro. Por isso cada lançamento é retrocompatível [fonte: Vitillo, *Understanding Distributed Systems*, cap. "Continuous delivery and deployment"]:
+
+- **Migração em fases, em deploys separados:** 1) adiciona (coluna, campo, tipo de evento), 2) passa a usar, 3) só depois remove o antigo. As três no mesmo deploy tornam o rollback do servidor impossível, porque o código antigo não roda no esquema novo.
+- **Contrato da API:** campo novo é opcional; remover campo, renomear ou mudar tipo que o app da loja ainda lê só numa versão nova da rota, ou depois que a versão mínima forçada tirou o app velho de circulação (`ceo-deps`, `references/06-arquitetura-e-acoplamento.md`).
+- **Evento ou registro já gravado** não muda de formato: o código novo lê o formato antigo.
+- Antes do passo 3, responda: "se eu voltar o servidor para o deploy anotado no passo 1, o app que está na loja, o último OTA e o banco atual continuam funcionando?" Se não, o lançamento está grande demais: divida.
+
 ## Railway
 
 - Serviço com aprovação manual: o deploy fica parado até alguém aprovar no painel. Na rodada apareceu como `NEEDS_APPROVAL`; a doc lista também `WAITING` (Wait for CI), que vira deploy pulado se o CI falha [fontes: campo e https://docs.railway.com/deployments/github-autodeploys].
@@ -26,13 +35,15 @@ Espera que cobre todos os finais, ignora o deploy de antes e para em 30 min:
 ```bash
 antes=$(railway deployment list --service <serviço> --limit 1 | grep -oE '[0-9a-f-]{36}' | head -1)
 # dispare o deploy aqui
+status=TIMEOUT
 for i in $(seq 90); do
   linha=$(railway deployment list --service <serviço> --limit 1)
-  case "$linha" in *"$antes"*) sleep 20; continue;; esac
+  if [ -n "$antes" ]; then case "$linha" in *"$antes"*) sleep 20; continue;; esac; fi
   s=$(printf '%s' "$linha" | grep -oE 'SUCCESS|FAILED|CRASHED|REMOVED|SKIPPED|NEEDS_APPROVAL' | head -1)
-  [ -n "$s" ] && { echo "$s"; break; }
+  [ -n "$s" ] && { status=$s; break; }
   sleep 20
 done
+echo "$status"   # TIMEOUT depois de 30 min: não é sucesso
 ```
 
 `NEEDS_APPROVAL` não é sucesso: avise o dono e espere a aprovação. Esperar só `SUCCESS` prende o loop para sempre quando o deploy falha.

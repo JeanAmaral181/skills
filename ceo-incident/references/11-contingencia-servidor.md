@@ -32,8 +32,8 @@ Cada item muda produção: proposta com o passo exato e "sim" do usuário (`02-m
 
 1. **Confirmar:** `curl -sS -o /dev/null -w "%{http_code} %{time_total}\n" <url>/health` e página de status da plataforma (`data/sinais.csv`, ST10 a ST13).
 2. **Ler:** logs do app e do banco pela CLI ou painel (SV06, SV22). Sem id, a CLI do Railway lê só o último deploy com sucesso: anote o que ficou de fora.
-3. **Voltar:** rollback para o último deploy bom (SV05). Não desfaz migração: confira se o código antigo roda com o esquema atual (`02-mitigar-primeiro.md`).
-4. **Webhook do git não disparou:** deploy manual de um worktree limpo no commit bom (SV23), nunca do checkout com mudança local. Acompanhe até um estado final (sucesso, falha ou crash).
+3. **Voltar:** rollback para o último deploy bom (SV05), com o comando exato e o "sim" do usuário antes (`02-mitigar-primeiro.md`). Não desfaz migração: confira se o código antigo roda com o esquema atual (`02-mitigar-primeiro.md`).
+4. **Webhook do git não disparou:** deploy manual de um worktree limpo no commit bom (SV23), também só com o "sim", nunca do checkout com mudança local. Acompanhe até um estado final (sucesso, falha ou crash).
 5. **Dado perdido ou corrompido:** pare e chame o usuário. Restore só se ele pedir pelo nome (SV25): cria volume novo e perde o que foi gravado depois do backup.
 6. **Confirmar pelo cliente:** `/health` 2xx, taxa de erro de volta, um fluxo real testado. Mensagem de sucesso do comando não basta.
 

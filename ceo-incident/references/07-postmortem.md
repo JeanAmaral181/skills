@@ -16,8 +16,11 @@ Consultado em 2026-10-19. Modelo: `assets/postmortem-template.md`.
 
 ## Ações típicas de app + servidor
 
+Antes das ações, classifique o que contribuiu pelas causas comuns de falha: ponto único de falha (uma instância, um banco, um certificado, um cliente OAuth), vazamento de recurso (conexão que nunca volta ao pool, chamada sem timeout), carga inesperada (lote, rajada de retentativas que se multiplicam em vários níveis) e falha em cascata (dependência lenta, fila acumula, banco segura conexões, tudo para). Priorize as ações por probabilidade × impacto [fonte: Vitillo, *Understanding Distributed Systems*, cap. "Common failure causes"].
+
 Só proponha as que se ligam às causas do incidente:
-- Detectar antes: alerta na taxa crash-free ou de erro (`data/sinais.csv`); monitor externo no `/health` (HC01).
+- Detectar antes: alerta na taxa crash-free ou de erro (`data/sinais.csv`); monitor externo no `/health` (HC01). Alerte no sintoma que o usuário sente (taxa de sucesso de um fluxo, fila parada), medido como razão eventos bons ÷ total (SLI) com meta (SLO), não em cada pico de memória [fonte: https://sre.google/workbook/alerting-on-slos/].
+- Isolar a dependência: timeout em toda chamada de rede, retentativa com backoff e jitter em um nível só, disjuntor e `/health` que não cai quando um terceiro cai (`ceo-code-review`, `references/distributed-systems.md`).
 - Servidor de pé: backup, healthcheck, limite do pre-deploy, drenagem e alvos de rollback anotados (`references/11-contingencia-servidor.md`).
 - Mitigar mais rápido: rollback ensaiado, lançamento gradual (phased release, staged rollout, `--rollout-percentage` no EAS Update), kill switch.
 - Prevenir: teste do fluxo que quebrou (`ceo-mobile-qa`), migração compatível com a versão anterior, atualização de dependência vulnerável (`ceo-deps`).
