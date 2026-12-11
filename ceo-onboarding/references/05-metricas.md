@@ -2,6 +2,13 @@
 
 Métrica de sucesso é a ação de ativação acontecer mais cedo e mais vezes, não "viu a dica". Chameleon e Produktly medem conclusão de tour; isso é meio, não fim.
 
+## Definições (consultado em 2026-12)
+
+- **Taxa de ativação** = usuários novos que fizeram a ação-chave ÷ usuários novos no período × 100. https://mixpanel.com/blog/product-led-growth/ ; Amplitude usa a mesma conta com o "aha moment". https://amplitude.com/en-us/blog/freemium-free-trial-metrics
+- **Time to value (TTV)** = tempo do cadastro até a pessoa receber o benefício. Amplitude separa de *time to activation* (completar a ação vs receber o resultado): num app de agenda, criar a aula é ativação; a aula acontecer é valor. https://amplitude.com/blog/time-to-value-drives-user-retention
+- **Benchmarks de ativação:** Userpilot 2024 (547 empresas SaaS): ativação 41,6% em sales-led contra 34,6% em product-led; TTV de cerca de 1 dia e meio nos dois. É SaaS web, só ordem de grandeza. https://userpilot.com/blog/product-metrics-benchmark-report/ . Números de ativação D7 do Amplitude não trazem amostra na página: não use.
+- **Permissão como funil:** para cada permissão, `permission_prompted` → `permission_result` com `granted`, por papel e por gatilho (`launch`/`context`). Concessão baixa com gatilho automático é sinal de pedido fora de hora (`08-permissoes.md`).
+
 ## Eventos
 
 | Evento | Propriedades |
@@ -13,6 +20,7 @@ Métrica de sucesso é a ação de ativação acontecer mais cedo e mais vezes, 
 | `checklist_item_done` | `item_id`, `role`, `hours_since_signup` |
 | `checklist_dismissed` | `role`, `items_done` |
 | `checklist_completed` | `role`, `hours_since_signup` |
+| `permission_prompted` / `permission_result` | `permission`, `trigger` (`launch`/`context`), `result` (`granted`/`denied`/`blocked`) |
 | `activation` | `role`, `hours_since_signup` (disparado pelo servidor quando o dado de ativação nasce, se a ferramenta aceita evento de servidor) |
 
 Use o client de analytics que o app já tem. Sem analytics, as mesmas perguntas saem do banco (datas de criação dos dados vs data de cadastro).

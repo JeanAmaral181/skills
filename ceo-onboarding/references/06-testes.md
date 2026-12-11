@@ -42,5 +42,11 @@ Use `ceo-mobile-qa` para a rodada com vídeo. Matriz mínima:
 | Android edge-to-edge | Recorte alinhado com o alvo (sem desvio da status bar) |
 | Alvo dentro de lista longa | Rola até o alvo antes de mostrar |
 | Tema escuro | Contraste do texto 4,5:1 |
+| Permissão: conta nova, tocar no recurso | Alerta do sistema só agora (não na abertura); texto de propósito diz o benefício |
+| Permissão negada e tocar de novo no recurso | Explica e oferece "Abrir Ajustes"; o resto do app funciona |
+| Voltar dos Ajustes com a permissão ligada | Status relido; recurso funciona sem reiniciar o app |
+| Android 13+, notificação | Canal criado antes; alerta aparece; negar 2 vezes não trava a tela |
+
+Para repetir o alerta de permissão: no iOS, apague o app (ou `xcrun simctl privacy booted reset all <bundle-id>`); no Android, limpe os dados do app (`adb shell pm clear <pacote>`, apaga também o login). A doc do Expo lembra que o sistema não pergunta duas vezes (https://docs.expo.dev/guides/permissions/).
 
 Dica de setup: um botão de debug (só em dev) que zera o estado local e chama o reset no servidor, para repetir a primeira vez sem criar conta nova.
