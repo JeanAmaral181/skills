@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: roteamento-19-resumo-semana
+description: 'Pedido curto em pt-BR deve acionar ceo-brief e não ceo-incident.'
+tags: [roteamento]
+execution:
+  prompt: 'faz o resumo da semana pro meu sócio'
+  max_turns: 4
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - name: aciona-skill-certa
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-brief)"'
+    min: 1
+  - name: nao-aciona-ceo-incident
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-incident)"'
+    min: 0
+    max: 0
+    arm: both

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.tgz
+*.skill
+runs/
+.DS_Store

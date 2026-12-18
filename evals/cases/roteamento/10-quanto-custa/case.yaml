@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: roteamento-10-quanto-custa
+description: 'Pedido curto em pt-BR deve acionar ceo-cost e não ceo-deps.'
+tags: [roteamento]
+execution:
+  prompt: 'quanto custa manter o app por mês?'
+  max_turns: 4
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - name: aciona-skill-certa
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-cost)"'
+    min: 1
+  - name: nao-aciona-ceo-deps
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-deps)"'
+    min: 0
+    max: 0
+    arm: both

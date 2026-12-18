@@ -1,0 +1,15 @@
+# Todas as permissões negadas no launch (bugs B26, B27): a tela precisa ter fallback, não loop.
+# maestro test -e APP_ID=<bundle> -e USERNAME=$TEST_USER_ADMIN -e PASSWORD=$TEST_PASS_ADMIN -e FEATURE="Tirar foto" permissao-negada.yaml
+appId: ${APP_ID}
+---
+# Login antes: o launchApp do login concede todas as permissões (padrão do Maestro).
+- runFlow: login-por-papel.yaml
+- launchApp:
+    permissions:
+      all: deny
+- tapOn: ${FEATURE}
+- extendedWaitUntil:
+    visible:
+      text: ".*(Ajustes|Configurações|permiss).*"
+    timeout: 8000
+- takeScreenshot: .ceo/mobile-qa/permissao-negada-${FEATURE}

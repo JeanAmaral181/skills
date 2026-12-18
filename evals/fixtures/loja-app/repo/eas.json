@@ -1,0 +1,8 @@
+{
+  "build": {
+    "production": { "channel": "production" }
+  },
+  "submit": {
+    "production": {}
+  }
+}

@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: roteamento-03-volta-versao-incidente
+description: 'Pedido curto em pt-BR deve acionar ceo-incident e não ceo-ship.'
+tags: [roteamento]
+execution:
+  prompt: 'a versão nova quebrou o checkout pra todo mundo, volta a versão'
+  max_turns: 4
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - name: aciona-skill-certa
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-incident)"'
+    min: 1
+  - name: nao-aciona-ceo-ship
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-ship)"'
+    min: 0
+    max: 0
+    arm: both

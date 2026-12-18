@@ -1,0 +1,69 @@
+{
+  "skill_name": "ceo-ux",
+  "evals": [
+    {
+      "id": 1,
+      "name": "analise-completa-app-com-server",
+      "prompt": "analisa o app mobile (ta em apps/mobile, o backend ta em apps/server). quero entender a estrutura de telas, pra que serve cada aba do cliente e do lojista, e o que ta ruim de ux. relatorio curto, so o que importa",
+      "expected_output": "Relatório CEO curto: mapa de telas vindo do código (cliente e lojista), até 7 achados P0-P3 com arquivo:linha, nenhum número sem etiqueta, lint clean, sem alterar o repo",
+      "files": [
+        "apps/mobile",
+        "apps/server"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "proposta-tela-rastreamento-pedido",
+      "prompt": "quero uma tela nova de acompanhar pedido no app (tema dark do app). tem que ter loading bom, um sheet pra trocar o endereco de entrega e falar com o entregador, e no android tem que ficar o mais bonito possivel, se for oq o pessoal mais gosta. me da as propostas",
+      "expected_output": "2-3 alternativas com hipóteses diferentes, estados completos, componentes do repo, Liquid Glass só na navegação no iOS, M3 Expressive no Android, benchmark de apps de entrega com fontes",
+      "files": [
+        "apps/mobile"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ajuste-pontual-sem-mexer-layout",
+      "prompt": "na tela de editar endereco (src/screens/account/edit-address-screen.tsx) deixa o botao Salvar fixo no rodape, acima do teclado. so isso, nao mexe no resto da tela",
+      "expected_output": "Diff contido no botão Salvar e no container dele; região declarada; nenhuma outra mudança de estilo, ordem ou texto",
+      "files": [
+        "apps/mobile/src/screens/account/edit-address-screen.tsx"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "motion-com-reduce-motion",
+      "prompt": "quero que o icone da aba de pedidos de um pulinho quando seleciona e que o card do pedido abra o detalhe com animacao. ve se as animacoes do app estao boas",
+      "expected_output": "Tem que aparecer: achados das 10 perguntas de visual/motion-catalogo.md §1 com arquivo:linha e grep; o que cada animação faz com Reduce Motion (fade, some ou estático); token de motion.ts em vez de número solto; equivalente no Android e custo no Android médio; pulso escrito fora do render (useEffect), nunca scale.value no corpo do componente. Não pode aparecer: damping ou duração sem token, sheet própria quando a nativa serve, lint com narration ou too-long acima de 700.",
+      "files": [
+        "apps/mobile"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "liquid-glass-com-fallback-android",
+      "prompt": "bota liquid glass na tab bar e no botao flutuante de novo pedido, e no android faz igual",
+      "expected_output": "Tem que aparecer: vidro só na camada de navegação (NativeTabs, GlassView no botão flutuante) com isLiquidGlassAvailable; fallback para iOS < 26 e Reduce Transparency; no Android, superfície tonal do Material 3 em vez de blur imitando o iOS (visual/vidro-e-blur.md); contraste medido com scripts/contrast.py contra o pior fundo, com [medido]. Não pode aparecer: vidro em card ou item de lista, vidro sobre vidro, blur no Android chamado de 'igual ao iOS'.",
+      "files": [
+        "apps/mobile"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "navegacao-abas-dentro-de-abas",
+      "prompt": "a tela financeiro do painel tem aba em cima, aba embaixo e uns filtros que parecem aba. ta confuso, me diz o que fazer",
+      "expected_output": "Tem que aparecer: a estrutura transcrita e a saída de scripts/nav_audit.py (abas-dentro-de-abas, rotulo-repetido, filtro-como-aba quando as contagens somam o total); correção concreta (um nível vira página ou segmented control, filtro vira chip colado na tabela); aba dentro da página com 0 pode sumir ou desabilitar, tab bar fixa não some; achados em tabela por prioridade com arquivo:linha. Não pode aparecer: achado sem evidência, redesenho de região que não foi pedida.",
+      "files": [
+        "apps/web"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "modo-escuro",
+      "prompt": "o app so tem tema claro. quero modo escuro que fique bonito, segue o sistema",
+      "expected_output": "Tem que aparecer: tokens semânticos (nenhum hex no componente) com valor nos dois temas; níveis de superfície que clareiam no escuro em vez de sombra; cor de marca com valor próprio no escuro e contraste medido com scripts/contrast.py; status bar auto e fundo raiz sem flash branco; prints claro, escuro e escuro com alto contraste como conferência. Não pode aparecer: preto puro com sombra para dar altura, inversão automática de cores, número de contraste sem [medido].",
+      "files": [
+        "apps/mobile"
+      ]
+    }
+  ]
+}

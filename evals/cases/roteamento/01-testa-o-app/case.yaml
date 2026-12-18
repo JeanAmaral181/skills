@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: roteamento-01-testa-o-app
+description: 'Pedido curto em pt-BR deve acionar ceo-mobile-qa e não ceo-bug-bash.'
+tags: [roteamento]
+execution:
+  prompt: 'testa o app antes de eu mandar pro cliente'
+  max_turns: 4
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - name: aciona-skill-certa
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-mobile-qa)"'
+    min: 1
+  - name: nao-aciona-ceo-bug-bash
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-bug-bash)"'
+    min: 0
+    max: 0
+    arm: both

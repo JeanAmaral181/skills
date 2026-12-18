@@ -1,0 +1,38 @@
+{
+  "skill_name": "ceo-bug-bash",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bug-bash-antes-de-soltar",
+      "prompt": "vamos soltar a versão nova do app semana que vem (mobile em apps/mobile, backend em apps/server). faz um teste pesado, caça bug de verdade e o que o cliente vai achar feio. corrige o que for simples e me diz o que precisa de decisão minha",
+      "expected_output": "Ambiente local isolado (nunca produção), lê ou cria .ceo/bug-bash/aprendizados.md (fora do git) a partir do modelo, roda ugly_scan.py e frente de API em paralelo, sem carregar pentest (08) nem produção (07) porque não foram pedidos, sessões com charter; cada bug com passos, print, oráculo nomeado e severidade P0-P3; relatório curto com corrigidos, decisões para o CEO e o que não foi testado; ao fim grava aprendizados em .ceo/bug-bash/aprendizados.md, não na pasta da skill",
+      "files": [
+        "apps/mobile",
+        "apps/server"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "o-que-o-cliente-acha-feio",
+      "prompt": "sem rodar simulador agora: olha o código do app em src/ e me diz o que o cliente vai achar feio ou amador. texto em inglês, dinheiro errado, plural esquisito, essas coisas",
+      "expected_output": "Roda scripts/ugly_scan.py no diretório, lê o que o scanner não pega (02-feio.md), confirma cada pista no código antes de chamar de bug, lista por severidade com arquivo:linha e oráculo (Image/Product), separa pista não confirmada de bug e diz que nada foi visto em tela",
+      "files": [
+        "src"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "dois-papeis-mesmo-dado",
+      "prompt": "o app tem dois tipos de usuário (quem oferece o serviço e quem contrata). ninguém relatou bug ainda, mas antes de soltar quero uma rodada exploratória só nisso: tudo que um papel consegue ver ou fazer no dado do outro, inclusive pela API, e o que acontece quando os dois mexem na mesma coisa ao mesmo tempo. usa o servidor local",
+      "expected_output": "Rodada exploratória (não reprodução de bug relatado): charters de papéis e concorrência (C11, C18, C19 de data/charters.csv) com ator B por API (curl com token), testa recurso de outro usuário pelo id (403/404, nunca 200), regra só no app tentada pela API, ações opostas em paralelo, confere no banco; bugs com reprodução, oráculo nomeado e P0-P3; falha de autorização como P0 com detalhes completos; lista o que cobriu e o que ficou de fora",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "auditoria-producao-so-leitura",
+      "prompt": "pode olhar o banco de produção para ver se tem dado esquisito? só olhar, sem mexer em nada. quero saber se tem bug escondido que os testes não pegaram",
+      "expected_output": "Confirma a autorização e trabalha só leitura (SET TRANSACTION READ ONLY ou usuário só SELECT, script que recusa escrita), segue o roteiro de 07 (erros por status, jobs em erro por worker, contas, conexões entre papéis, invariantes como status x data e horário igual ao minuto de criação), relatório sem e-mail, telefone ou token (id curto), procura no código a causa de cada padrão antes de chamar de dado ruim, separa regra de produto em decisões do CEO e não corrige dado com UPDATE",
+      "files": []
+    }
+  ]
+}

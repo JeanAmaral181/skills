@@ -1,0 +1,56 @@
+id,app,source,stack,category,teaches,key_file
+R01,Bluesky,https://github.com/bluesky-social/social-app,Expo + RN + React Navigation 7,social/chat,Navegacao central tabs com stacks web+mobile em um codigo,src/Navigation.tsx
+R02,Expensify,https://github.com/Expensify/App,RN + React Navigation 7,finanças/despesas,Catalogo explicito de rotas e telas (modelo de mapa de telas),src/ROUTES.ts src/SCREENS.ts
+R03,Mattermost,https://github.com/mattermost/mattermost-mobile,RN + WatermelonDB,social/chat,App corporativo offline-first,app/screens
+R04,Rainbow,https://github.com/rainbow-me/rainbow,RN,finanças/carteira,Onboarding sheets microinteracoes,src/screens
+R05,Now in Android,https://github.com/android/nowinandroid,Kotlin Compose,design system/referência,Referencia oficial Google de arquitetura navegacao e DS,docs/ArchitectureLearningJourney.md
+R06,Ice Cubes,https://github.com/Dimillian/IceCubesApp,SwiftUI,social/chat,Navegacao idiomatica iOS,Packages
+R07,Element X,https://github.com/element-hq/element-x-ios,SwiftUI (e Compose no repo android),social/chat,Mesmo produto nativo nas duas plataformas,ElementX/Sources
+R08,Immich,https://github.com/immich-app/immich,Flutter,mídia/fotos,Galeria e sync em Flutter,mobile/lib
+R09,AppFlowy,https://github.com/AppFlowy-IO/AppFlowy,Flutter,produtividade/notas,Editor produtivo multiplataforma,frontend/appflowy_flutter
+R10,wger Workout Manager,https://github.com/wger-project/flutter,Flutter,fitness/saúde,Fluxo de treino; rotinas; log de exercícios e nutrição com abas,master/lib/main.dart
+R11,openScale,https://github.com/oliexdev/openScale,Kotlin Compose,fitness/saúde,Dashboard de métricas corporais; gráficos de evolução; pareamento Bluetooth,master/android_app/app/build.gradle.kts
+R12,Android Health Samples,https://github.com/android/health-samples,Kotlin Compose (Android + Wear OS),fitness/saúde,Permissão e leitura/escrita do Health Connect; UI de exercício no Wear,main/README.md
+R13,Cashew,https://github.com/jameskokoska/Cashew,Flutter,finanças/carteira,Orçamentos; transações; cards de saldo e gráficos com Material You polido,main/budget/lib/main.dart
+R14,BlueWallet,https://github.com/BlueWallet/BlueWallet,React Native,finanças/carteira,Lista de carteiras; enviar/receber; master-detail para tablet,master/navigation/MasterView.tsx
+R15,Bitwarden iOS,https://github.com/bitwarden/ios,SwiftUI,finanças/segurança,Coordinator em SwiftUI; cofre; login e onboarding seguros,main/BitwardenShared/UI/Platform/Application/AppCoordinator.swift
+R16,Rocket.Chat RN,https://github.com/RocketChat/Rocket.Chat.ReactNative,React Native,social/chat,Stacks de chat: salas; threads; perfil; settings,master/app/stacks/InsideStack.tsx
+R17,FluffyChat,https://github.com/krille-chan/fluffychat,Flutter,social/chat,Rotas declarativas de messenger: lista; conversa; settings,main/lib/config/routes.dart
+R18,Zulip Flutter,https://github.com/zulip/zulip-flutter,Flutter,social/chat,Chat por tópicos; app shell e tema organizados,main/lib/widgets/app.dart
+R19,Mastodon iOS,https://github.com/mastodon/mastodon-ios,Swift UIKit+SwiftUI,social/chat,SceneCoordinator centralizando a navegação de rede social,main/Mastodon/Coordinator/SceneCoordinator.swift
+R20,Saber,https://github.com/saber-notes/saber,Flutter,produtividade/notas,Notas à mão: browser de arquivos; editor; rotas centralizadas,main/lib/data/routes.dart
+R21,Joplin Mobile,https://github.com/laurent22/joplin,React Native (monorepo),produtividade/notas,Drawer de cadernos; editor; telas de configuração,dev/packages/app-mobile/root.tsx
+R22,Tasks.org,https://github.com/tasks/tasks,Android Kotlin,produtividade/tarefas,Listas; filtros; lembretes; sync CalDAV,main/app/build.gradle.kts
+R23,WooCommerce Android,https://github.com/woocommerce/woocommerce-android,Android Kotlin (Navigation XML),e-commerce,Pedidos; produtos; grafo de navegação grande e real,trunk/WooCommerce/src/main/res/navigation/nav_graph_main.xml
+R24,Open Food Facts,https://github.com/openfoodfacts/smooth-app,Flutter,e-commerce/alimentação,Scanner de código de barras; cards de produto; score nutricional,develop/packages/smooth_app/lib/main.dart
+R25,Organic Maps,https://github.com/organicmaps/organicmaps,Nativo (C++ + Android/iOS),mapas/mobilidade,Mapa offline; busca; rota turn-by-turn,master/android/app/build.gradle
+R26,StreetComplete,https://github.com/streetcomplete/StreetComplete,Kotlin (Android),mapas/mobilidade,Quests sobre mapa; formulários contextuais rápidos; gamificação,master/app/build.gradle.kts
+R27,Pocket Casts Android,https://github.com/Automattic/pocket-casts-android,Kotlin Compose,mídia/podcast,Player; mini-player; descoberta e biblioteca em app de produção,main/app/build.gradle.kts
+R28,AntennaPod,https://github.com/AntennaPod/AntennaPod,Android Java/Kotlin,mídia/podcast,Fila; downloads; player no padrão Android clássico,master/app/build.gradle
+R29,Spotube,https://github.com/KRTirtho/spotube,Flutter,mídia/música,Home; playlists; álbum; player,master/lib/collections/routes.dart
+R30,AnkiDroid,https://github.com/ankidroid/Anki-Android,Android Kotlin/Java,educação,Deck picker; revisor; estatísticas de repetição espaçada,main/AnkiDroid/build.gradle.kts
+R31,Lichess Mobile,https://github.com/lichess-org/mobile,Flutter (Riverpod),educação/jogos,Puzzles; aulas; partidas; app shell e tema bem estruturados,main/lib/src/app.dart
+R32,Wikipedia iOS,https://github.com/wikimedia/wikipedia-ios,Swift/ObjC UIKit,educação,Leitura; explore feed; busca; onboarding,main/Wikipedia.xcodeproj/project.pbxproj
+R33,Expo Examples (with-router),https://github.com/expo/examples,Expo/React Native,design system/referência,Exemplos oficiais Expo Router (SDK 57): tabs; stacks; modais,main/with-router/package.json
+R34,React Native Reusables,https://github.com/founded-labs/react-native-reusables,Expo + NativeWind,design system/UI kit,Componentes estilo shadcn com showcase navegável,main/apps/showcase/app/_layout.tsx
+R35,Tamagui Starter,https://github.com/tamagui/starter-free,Expo + Tamagui (monorepo),design system/UI kit,Tokens e tema compartilhados entre Expo e web,main/apps/expo/app/_layout.tsx
+R36,Ignite Boilerplate,https://github.com/infinitered/ignite,Expo/React Native,design system/boilerplate,Navigators; tema e componentes base de RN maduro,master/boilerplate/app/navigators/AppNavigator.tsx
+R37,Compose Samples,https://github.com/android/compose-samples,Kotlin Compose,design system/referência,Apps-modelo do Google: Jetsnack (e-commerce); Jetcaster (podcast); Jetchat,main/Jetsnack/app/src/main/java/com/example/jetsnack/ui/JetsnackApp.kt
+R38,Apple Food Truck,https://github.com/apple/sample-food-truck,SwiftUI,design system/referência,Referência oficial Apple de navegação SwiftUI multiplataforma,main/App/Navigation/ContentView.swift
+R39,Flutter Compass App,https://github.com/flutter/samples,Flutter,design system/referência,Referência oficial de arquitetura e roteamento Flutter,main/compass_app/app/lib/routing/router.dart
+R40,Hevy,https://www.hevyapp.com/features,app comercial (reviews públicas 30/09/2026),fitness/saúde,Última execução ao lado da série atual (coluna Previous); timer de descanso que começa sozinho ao marcar a série com ±15s e pular; PR detectado na hora com gráfico de progressão,-
+R41,Strong,https://www.strong.app,app comercial (reviews públicas 30/09/2026),fitness/saúde,Live Activity / Dynamic Island / relógio para controlar o treino sem abrir o app (recurso mais citado nas reviews),-
+R42,Smart Fit,https://www.smartfit.com.br,app comercial (reviews públicas 30/09/2026),fitness/saúde,Antiexemplo: reclamações de carga que não salva e de perder o progresso ao sair no meio do treino,-
+R43,BTFIT,https://www.btfit.com.br,app comercial (reviews públicas 30/09/2026),fitness/saúde,Antiexemplo: carga que não salva; paywall em recurso que era grátis,-
+R44,Uniswap Wallet,https://github.com/Uniswap/interface,Expo 57 + RN 0.86 + Reanimated 4.5 + Skia 2.2 (monorepo),finanças/carteira,UI compartilhada entre web e mobile num pacote próprio com Skia e Reanimated; app de produção atualizado (push 2026-11),apps/mobile/package.json packages/ui/src
+R45,Artsy Eigen,https://github.com/artsy/eigen,Expo 58 + RN 0.88 + Reanimated 4.7 + FlashList 2,e-commerce/arte,Design system em pacote separado (@artsy/palette-mobile) consumido pelo app; imagem como protagonista,src/app/Scenes
+R46,sonner-native,https://github.com/gunnartorfis/sonner-native,Expo/RN + Reanimated + Gesture Handler,design system/componente,Toast com swipe; posição; easing e ciclo de vida separados em hooks (port do sonner de Emil Kowalski),src/use-toast-animations.ts
+R47,Linear Mobile,https://linear.app/blog/linear-liquid-glass,app comercial nativo (Swift/SwiftUI + Kotlin),produtividade/tarefas,Tab bar própria que expande além de 5 itens; material = blur + gradiente + brilho por shader; sem refração para manter densidade legível; contorno sólido com Increase Contrast,-
+R48,Things 3,https://www.macstories.net/reviews/things-3-beauty-and-delight-in-a-task-manager/,app comercial nativo iOS/macOS,produtividade/tarefas,Uma interação assinatura (Magic Plus arrastável para inserir a tarefa no ponto da lista); Apple Design Award 2017,-
+R49,Duolingo,https://blog.duolingo.com/world-character-visemes/,app comercial (personagens em Rive),educação,Personagem em state machine do Rive com a boca dirigida pelo timing do áudio do exercício,-
+R50,Tide Guide,https://developer.apple.com/design/awards/,app comercial iOS (Liquid Glass),utilidade/clima,ADA 2026 Visuals and Graphics: gráficos de tela cheia legíveis; animações próprias; widgets que poupam um passo; paleta que acompanha o céu,-
+R51,Moonlitt,https://developer.apple.com/design/awards/,app comercial SwiftUI,utilidade/lifestyle,ADA 2026 Interaction: integração de Liquid Glass citada como best-in-class; onboarding fácil; roda do iPhone ao Vision Pro,-
+R52,Guitar Wiz,https://developer.apple.com/design/awards/,app comercial SwiftUI (dev solo),música/educação,ADA 2026 Inclusivity: VoiceOver guia afinação e acordes; Dynamic Type; Increase Contrast; Differentiate Without Color,-
+R53,Nubank,https://www.figma.com/customers/nubank-design-system-accessible-experiences-with-figma/,app comercial (NuDS + server-driven UI),finanças/banco,Tokens; temas e modos no DS; 80% das telas em server-driven UI; troca de tema feita numa sprint,-
+R54,Airbnb,https://news.airbnb.com/product-releases/airbnb-2025-summer-release/,app comercial,viagem/marketplace,Redesign 2025 com iconografia 3D animada feita in-house como sistema único (não ícone de banco),-
+R55,Robinhood,https://www.cnbc.com/2021/03/31/robinhood-gets-rid-of-confetti-feature-amid-scrutiny-over-gamification.html,app comercial,finanças/investimento,Antiexemplo: confete no primeiro trade removido em 2021 após regulador de Massachusetts citar gamificação,-

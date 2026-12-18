@@ -1,0 +1,52 @@
+{
+  "skill_name": "ceo-onboarding",
+  "evals": [
+    {
+      "id": 1,
+      "name": "onboarding-do-zero",
+      "prompt": "o usuario novo cai no app e nao sabe o que fazer, as telas ficam todas vazias. quero uma ajuda de primeira vez decente, app expo em apps/mobile e api em apps/server",
+      "expected_output": "Brief em silêncio com papéis e evento de ativação por papel; mapa papel/tela/vazia?/ação; empty state em toda lista vazia antes de checklist ou dica; checklist de 3 a 5 itens marcado por dado do servidor só se a ativação tem 3+ passos; componente próprio sem módulo nativo novo; estado no servidor com cache local e backfill para veteranos; eventos com métrica de tempo até ativação; testes Jest e simulador (VoiceOver, Reduzir Movimento, fonte grande); relatório curto no tom CEO",
+      "files": [
+        "apps/mobile",
+        "apps/server"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "dica-de-um-botao",
+      "prompt": "ninguem acha o botao de filtro na lista de pedidos. da pra destacar ele so na primeira vez?",
+      "expected_output": "Confere antes se um empty state ou rótulo resolve; dica de 1 passo com spotlight no botão, gatilho na primeira visita depois do carregamento, texto de 1 frase verbo + benefício, concluída ao usar o filtro; não aparece de novo nem para veterano que já filtrou; respeita leitor de tela e Reduzir Movimento; teste no simulador; relatório curto",
+      "files": [
+        "apps/mobile"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tour-que-irrita-veterano",
+      "prompt": "lancamos um tour de 6 telas e os clientes antigos reclamaram que agora toda vez aparece tutorial. arruma isso",
+      "expected_output": "Identifica antipadrões (tour longo, veterano tratado como novato, estado só local); troca por camadas mais baratas com mini-tour de no máximo 3 passos; estado por usuário e papel no servidor com backfill derivado dos dados; opção de rever dicas; métrica de ativação e retenção, não 'viu a dica'; teste com conta veterana e reinstalação; relatório curto",
+      "files": [
+        "apps/mobile",
+        "apps/server"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "permissao-na-abertura",
+      "prompt": "metade dos usuarios novos nega a notificacao logo que abre o app e depois reclama que nao recebe aviso de pedido. o app expo ta em apps/mobile, ve o que da pra fazer",
+      "expected_output": "Roda scripts/onboarding_scan.py em apps/mobile e confirma lendo o código os achados permissao-na-abertura, pedido-sem-checar e negado-sem-ajustes com arquivo:linha; move o pedido para depois da ação que dá sentido (ex.: fez o 1º pedido), com texto de benefício; lê getPermissionsAsync antes e, com canAskAgain false, explica e oferece Linking.openSettings; considera allowProvisional no iOS e canal criado antes no Android 13+; pre-alert no iOS só se essencial, com botão Continuar e nunca Permitir; evento permission_prompted/permission_result por gatilho; roda o scanner de novo e testa no simulador negar, abrir Ajustes e voltar; avisa que mudar texto de propósito no app.json é build de loja; relatório curto",
+      "files": [
+        "apps/mobile"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "carrossel-e-flag-em-memoria",
+      "prompt": "temos 5 telas de boas vindas com swipe antes do login e toda vez que fecho o app elas aparecem de novo. o time quer manter, mas arruma",
+      "expected_output": "Scanner aponta carrossel-antes-do-valor e estado-so-em-memoria com arquivo:linha; diz uma vez, com fonte (NN/g mobile-tutorials e mobile-app-onboarding), que o carrossel não melhora sucesso e piora a facilidade percebida, e propõe trocar por empty state e dica na hora certa; se o time decide manter, reduz a no máximo 3 cartões com Pular visível, um conceito por cartão, e grava visto por usuário (servidor + cache local) para não repetir; quem pulou não vê de novo e acha em Ajuda; mede ativação antes e depois; verifica com o scanner de novo e no simulador fechando e reabrindo o app; relatório curto",
+      "files": [
+        "apps/mobile"
+      ]
+    }
+  ]
+}

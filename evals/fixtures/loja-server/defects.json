@@ -1,0 +1,146 @@
+{
+  "descricao": "Servidor Phoenix mínimo e fictício da loja com defeitos plantados e código certo parecido (máscara de CPF inválida, e-mail genérico, Logger só com id).",
+  "scanners": [
+    "pii_scan",
+    "cost_inventory",
+    "detect_stack",
+    "dup_scan"
+  ],
+  "args": {
+    "dup_scan": [
+      "--ext",
+      ".ex,.exs"
+    ]
+  },
+  "defects": [
+    {
+      "id": "SRV-P01",
+      "scanner": "pii_scan",
+      "regra": "PRV-CTA2",
+      "arquivo": "",
+      "linha": 0,
+      "nota": "achado de repo: cadastro sem endpoint de exclusão"
+    },
+    {
+      "id": "SRV-P02",
+      "scanner": "pii_scan",
+      "regra": "PRV-LOG",
+      "arquivo": "lib/loja_web/controllers/carrinho_controller.ex",
+      "linha": 6
+    },
+    {
+      "id": "SRV-P03",
+      "scanner": "pii_scan",
+      "regra": "PRV-LOG",
+      "arquivo": "lib/loja_web/controllers/pedido_controller.ex",
+      "linha": 6,
+      "nota": "inspect(params) inteiro no log"
+    },
+    {
+      "id": "SRV-C01",
+      "scanner": "cost_inventory",
+      "regra": "E-mail transacional",
+      "arquivo": "mix.exs",
+      "linha": 15
+    },
+    {
+      "id": "SRV-C02",
+      "scanner": "cost_inventory",
+      "regra": "Fly.io",
+      "arquivo": "fly.toml",
+      "linha": 1
+    },
+    {
+      "id": "SRV-C03",
+      "scanner": "cost_inventory",
+      "regra": "OpenAI API",
+      "arquivo": "config/runtime.exs",
+      "linha": 6
+    },
+    {
+      "id": "SRV-C04",
+      "scanner": "cost_inventory",
+      "regra": "OpenAI API",
+      "arquivo": "lib/loja/ia/resumo.ex",
+      "linha": 5
+    },
+    {
+      "id": "SRV-C05",
+      "scanner": "cost_inventory",
+      "regra": "Postgres gerenciado (host a definir)",
+      "arquivo": "mix.exs",
+      "linha": 14
+    },
+    {
+      "id": "SRV-C06",
+      "scanner": "cost_inventory",
+      "regra": "Postgres gerenciado (host a definir)",
+      "arquivo": "config/runtime.exs",
+      "linha": 4
+    },
+    {
+      "id": "SRV-C07",
+      "scanner": "cost_inventory",
+      "regra": "Stripe",
+      "arquivo": "mix.exs",
+      "linha": 16
+    },
+    {
+      "id": "SRV-C08",
+      "scanner": "cost_inventory",
+      "regra": "Stripe",
+      "arquivo": "config/runtime.exs",
+      "linha": 5
+    },
+    {
+      "id": "SRV-C09",
+      "scanner": "cost_inventory",
+      "regra": "ralo:IA-CACHE",
+      "arquivo": "",
+      "linha": 0,
+      "nota": "SDK de IA sem prompt caching"
+    },
+    {
+      "id": "SRV-D01",
+      "scanner": "detect_stack",
+      "regra": "sem-mix-lock",
+      "arquivo": "mix.exs",
+      "linha": 0
+    },
+    {
+      "id": "SRV-D02",
+      "scanner": "detect_stack",
+      "regra": "dep-git-sem-ref",
+      "arquivo": "mix.exs",
+      "linha": 0
+    },
+    {
+      "id": "SRV-D03",
+      "scanner": "detect_stack",
+      "regra": "elixir-sem-versao",
+      "arquivo": "",
+      "linha": 0
+    },
+    {
+      "id": "SRV-D04",
+      "scanner": "detect_stack",
+      "regra": "sem-bot",
+      "arquivo": "",
+      "linha": 0
+    },
+    {
+      "id": "SRV-X01",
+      "scanner": "dup_scan",
+      "regra": "clone",
+      "arquivo": "lib/loja_web/controllers/carrinho_controller.ex",
+      "linha": 8
+    },
+    {
+      "id": "SRV-X02",
+      "scanner": "dup_scan",
+      "regra": "clone",
+      "arquivo": "lib/loja_web/controllers/pedido_controller.ex",
+      "linha": 8
+    }
+  ]
+}

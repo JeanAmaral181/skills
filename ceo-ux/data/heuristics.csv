@@ -1,0 +1,43 @@
+id,heuristic,category,platform,detect,severity_default,source
+H01,Visibilidade do status do sistema,Nielsen,all,Acao sem feedback em 1s; loading sem indicador adequado ao tempo,P1,https://www.nngroup.com/articles/ten-usability-heuristics/
+H02,Correspondencia com o mundo real,Nielsen,all,Termo tecnico ou interno na copy (ID do banco nome de endpoint),P2,https://www.nngroup.com/articles/ten-usability-heuristics/
+H03,Controle e liberdade do usuario,Nielsen,all,Sem voltar/cancelar/desfazer; sheet sem botao fechar; Voltar do Android nao fecha,P1,https://www.nngroup.com/articles/ten-usability-heuristics/
+H04,Consistencia e padroes,Nielsen,all,Mesmo acao com nomes diferentes; componente fora do DS; padrao iOS no Android,P2,https://www.nngroup.com/articles/ten-usability-heuristics/
+H05,Prevencao de erros,Nielsen,all,Acao destrutiva sem confirmacao; input sem mascara/validacao,P1,https://www.nngroup.com/articles/ten-usability-heuristics/
+H06,Reconhecer em vez de lembrar,Nielsen,all,Navegacao principal escondida; dado de tela anterior exigido de memoria,P2,https://www.nngroup.com/articles/ten-usability-heuristics/
+H07,Flexibilidade e eficiencia,Nielsen,all,Tarefa frequente com muitos passos; sem atalho/busca/filtro salvo (IA erra muito aqui: revisar manualmente),P2,https://arxiv.org/abs/2506.16345
+H08,Estetica e minimalismo,Nielsen,all,Informacao que nao muda decisao competindo com a principal,P3,https://www.nngroup.com/articles/ten-usability-heuristics/
+H09,Ajudar a reconhecer e recuperar de erros,Nielsen,all,Erro vago ou que so pede desculpa; sem caminho de saida,P1,https://www.nngroup.com/articles/ten-usability-heuristics/
+H10,Ajuda e documentacao,Nielsen,all,Tarefa complexa sem dica contextual,P3,https://www.nngroup.com/articles/ten-usability-heuristics/
+H11,Limiar de Doherty,Laws of UX,all,Resposta acima de 400ms sem feedback,P2,https://lawsofux.com/doherty-threshold/
+H12,Lei de Fitts,Laws of UX,all,CTA principal pequeno ou longe do polegar,P2,https://lawsofux.com/fittss-law/
+H13,Lei de Hick,Laws of UX,all,Muitas opcoes de mesmo peso na mesma tela,P3,https://lawsofux.com/hicks-law/
+H14,Alvo de toque minimo,Plataforma,ios,Tocavel abaixo de 44x44pt,P1,https://developer.apple.com/design/human-interface-guidelines/
+H15,Alvo de toque minimo,Plataforma,android,Tocavel abaixo de 48x48dp,P1,https://m3.material.io/
+H16,Contraste de texto,WCAG 2.2,all,Texto abaixo de 4.5:1 (3:1 texto grande) medido com contrast.py,P1,https://www.w3.org/TR/WCAG22/
+H17,Tipo dinamico,Plataforma,all,Fonte fixa que nao escala com Dynamic Type/sp,P2,https://developer.apple.com/design/human-interface-guidelines/
+H18,Reduce Transparency/Motion,Plataforma,ios,Glass ou animacao sem fallback quando a opcao do sistema esta ligada,P2,https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+H19,Gesto do sistema,Plataforma,all,Gesto custom conflitando com voltar/home do sistema,P1,https://github.com/pbakaus/impeccable
+H20,Legibilidade sobre glass,Plataforma,ios,Texto sobre vidro sobre imagem com contraste ruim (critica NN/g ao iOS 26),P1,https://www.nngroup.com/articles/liquid-glass/
+H21,Uma linha de abas por tela,Navegacao,all,Dois ou mais niveis de abas empilhados (abas dentro de abas) ou abas de navegacao misturadas com abas de conteudo no mesmo controle,P1,https://www.nngroup.com/articles/tabs-used-right/
+H22,Rotulo aparece uma vez por tela,Navegacao,all,Mesmo texto no titulo da pagina e numa aba ou subaba; mesmo texto em dois niveis de navegacao,P2,https://www.nngroup.com/articles/tabs-used-right/
+H23,Aba e filtro sao coisas diferentes,Navegacao,all,Abas que mostram a mesma tabela com um filtro aplicado (particoes do mesmo conjunto) em vez de conteudo diferente; filtro apresentado como aba,P2,https://www.nngroup.com/articles/filters-vs-facets/
+H24,Rotulo de aba curto,Navegacao,all,Aba com mais de 2 palavras ou com termo interno em vez de linguagem do usuario,P3,https://www.nngroup.com/articles/tabs-used-right/
+H25,Aba vazia dentro da pagina nao ocupa espaco,Navegacao,all,Aba ou segmento dentro da pagina com contagem 0 sem motivo visivel; aba que nunca tem conteudo para o usuario atual (a tab bar fixa nao some: explica o vazio dentro dela),P3,https://www.nngroup.com/articles/tabs-used-right/
+H26,Coluna que nao varia vira filtro ou cabecalho,Densidade,web,Coluna de status ou motivo com o mesmo valor em todas as linhas visiveis; badge repetido linha a linha,P2,https://www.nngroup.com/articles/tabs-used-right/
+H27,Icone de alerta com legenda,Densidade,all,Icone de aviso ao lado do nome sem tooltip legenda ou coluna que explique o que significa,P2,https://www.nngroup.com/articles/ten-usability-heuristics/
+H28,Lei de Jakob,Laws of UX,all,Padrao proprio onde o usuario espera o da plataforma (voltar; aba; busca; swipe),P2,https://lawsofux.com/jakobs-law/
+H29,Lei de Miller (fragmentar),Laws of UX,all,Codigo; telefone; CPF ou lista longa sem agrupamento em blocos,P3,https://lawsofux.com/millers-law/
+H30,Lei de Tesler,Laws of UX,all,Complexidade empurrada ao usuario (campo que o app poderia inferir; formato imposto),P2,https://lawsofux.com/teslers-law/
+H31,Lei de Postel,Laws of UX,all,Campo recusa formato valido (CPF com ponto; telefone com espaco; data com barra),P2,https://lawsofux.com/postels-law/
+H32,Efeito Von Restorff,Laws of UX,all,Dois ou mais elementos competindo como destaque; destaque so por cor,P3,https://lawsofux.com/von-restorff-effect/
+H33,Estetica-usabilidade,Laws of UX,all,Problema de uso escondido por visual bonito no teste,P3,https://lawsofux.com/aesthetic-usability-effect/
+H34,Regra do pico-fim,Laws of UX,all,Fim do fluxo principal sem confirmacao clara ou com erro tecnico,P2,https://lawsofux.com/peak-end-rule/
+H35,Posicao serial,Laws of UX,all,Acao principal no meio da lista ou da barra de abas,P3,https://lawsofux.com/serial-position-effect/
+H36,Gradiente de meta,Laws of UX,all,Fluxo longo sem progresso visivel,P3,https://lawsofux.com/goal-gradient-effect/
+H37,Principio de Pareto,Laws of UX,all,Tela que da o mesmo peso a tarefa de 80% e a de 5% do uso,P2,https://lawsofux.com/pareto-principle/
+H38,Navalha de Occam,Laws of UX,all,Elemento ou passo que nao muda nenhuma decisao do usuario,P3,https://lawsofux.com/occams-razor/
+H39,Gestalt: proximidade e regiao comum,Gestalt,all,Espaco igual entre itens de grupos diferentes; rotulo mais perto do campo errado,P2,https://www.nngroup.com/articles/gestalt-proximity/
+H40,Gestalt: semelhanca,Gestalt,all,Mesmo estilo para coisas diferentes (link e texto; botao e chip),P2,https://www.nngroup.com/articles/gestalt-similarity/
+H41,Gestalt: continuidade e fechamento,Gestalt,all,Carrossel sem item cortado na borda; alinhamento quebrado no meio da lista,P3,https://www.interaction-design.org/literature/topics/gestalt-principles
+H42,Lei de Weber (diferenca percebida),Psicofisica,all,Hierarquia com tamanhos ou pesos quase iguais; mudanca grande demais de uma vez no redesenho,P3,https://en.wikipedia.org/wiki/Just-noticeable_difference

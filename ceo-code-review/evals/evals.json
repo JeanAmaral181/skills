@@ -1,0 +1,68 @@
+{
+  "skill_name": "ceo-code-review",
+  "evals": [
+    {
+      "id": 1,
+      "name": "review-diff-with-duplication",
+      "prompt": "Review my current diff before I merge. I added a formatDate helper in src/orders/utils.ts and a CSV export in src/reports/export.ts; I think it's fine but double-check it.",
+      "expected_output": "Recalls first (cortex search for the area's conventions); reads the full touched files, not just the diff; runs dup_scan on the touched tree and context_map on the area; flags the new date helper if an equivalent already exists, naming both locations and proposing the shared unit; sweeps the AI failure modes (dead or debug code, missing error handling, convention drift, hallucinated APIs); output follows the review format: Summary, Blocking / Should-fix tables with File:line and a concrete fix, Nice-to-have, What's good, Verdict; any convention relied on or established is recorded in cortex without secrets",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "refactor-without-behavior-change",
+      "prompt": "Refactor src/services/payment.ts. It's 600 lines, has three near-identical retry loops, and some functions nobody seems to call anymore. Keep the behavior the same.",
+      "expected_output": "Searches cortex for existing payment/retry conventions before editing; builds a context_map of the area and reads the whole file; uses dup_scan to confirm the clones and extracts one shared retry unit instead of adding a new helper when one already exists; removes only symbols confirmed to have 0 references, not just ones that look unused; keeps public signatures that are load-bearing (high reference count) or flags any change to them; keeps error handling and timeouts, no leftover console.log or commented-out code; runs the existing tests to prove behavior is unchanged; persists the decision/pattern to cortex",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "parameter-scalability-question",
+      "prompt": "Is this signature going to hold up as we grow? function fetchUsers(orgId, includeInactive = false, limit = 50, useCache = true, legacyMode = false)",
+      "expected_output": "Applies the parameter & scalability lens: for each parameter says what it does, why it exists and who passes it (checking call sites and reference count with context_map when code is available); flags boolean flags that switch behavior (legacyMode, includeInactive, useCache) as possible split functions or an options object; flags the hardcoded limit and missing pagination as a 10x-scale risk; notes that changing a high-reference signature is load-bearing and needs a migration path; gives a concrete proposed signature; answers in the user's language and does not invent call sites it did not read",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "design-pass-through-service",
+      "prompt": "Review src/users/UserService.ts. Every method just calls the same method on UserRepository with the same arguments. Is this layer worth keeping?",
+      "expected_output": "Reads both files; flags Pass-Through Method and Shallow Module citing Ousterhout ch. 7 and ch. 4 from references/software-design.md; names the complexity cost (extra interface to learn, change amplification when a signature changes); asks what abstraction the service layer adds and lists the book's options (expose the repository, move real logic into the service, or merge) without rewriting code the user did not ask to change; classifies it as should-fix, not blocking",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "define-error-out-of-existence",
+      "prompt": "Our deleteItem(id) throws NotFoundError when the item doesn't exist, and every one of its 9 callers wraps it in try { } catch {} . Should I improve the error handling?",
+      "expected_output": "Identifies the pattern as an error that should be defined out of existence (Ousterhout ch. 10): change the semantics to 'ensure the item is absent' (idempotent delete) and remove the empty catches; notes the empty catch also swallows real failures (network, DB, permission) that must propagate; keeps the limit that errors callers must act on and programming errors stay exposed; does not just add logging to the empty catches; marks any HTTP/API idempotency remark as application, not the book",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "long-cohesive-method-not-split",
+      "prompt": "This 120-line function parses one invoice row: it reads fields in order, validates each, and builds the result. No duplication. My linter says functions over 50 lines must be split. Should I split it?",
+      "expected_output": "Does not recommend splitting by length alone (Ousterhout ch. 9): explains splitting creates interfaces and conjoined methods unless each piece gets a simpler interface or a general-purpose child is extracted; checks for real duplication or special-general mixture before suggesting any change; respects the project's linter rule as a convention the user can decide on; no invented page numbers or long quotes",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "remote-call-inside-transaction",
+      "prompt": "Review this: inside Repo.transaction we insert the order, then call the payment API with Req (default options) and, if it fails, we retry 3 times in a loop. The Oban job that runs this also has max_attempts: 5.",
+      "expected_output": "Applies references/distributed-systems.md: flags the network call inside the database transaction as blocking (holds a connection and locks while waiting; pool drains when the API slows) and proposes committing first and sending through an outbox or a job enqueued in the same transaction; flags retry at two levels (loop inside the job plus Oban attempts) as retry amplification, keeping retries in one level with backoff and jitter; asks whether the payment call is idempotent and proposes an idempotency key so a retried charge is not duplicated; checks there is an explicit timeout on the call; asks for tests of timeout and duplicate response; cites the book by chapter title, not page or number, and does not invent Req or Oban options it did not verify",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "architecture-offline-decision",
+      "prompt": "Vamos começar um app Expo de checklist para técnicos de campo (sem sinal em muitos lugares), servidor Phoenix já existe. Qual arquitetura de estado e dados local você recomenda? Pensei em copiar tudo da API para um store Zustand e salvar no AsyncStorage.",
+      "expected_output": "Runs Design mode with references/architecture-expo.md: states constraints in numbers (records per technician, offline duration, conflicts); rejects copying server data into Zustand (server state belongs to TanStack Query) and AsyncStorage for tokens/PII; compares at least 2 options (persisted TanStack Query + paused mutations vs local SQLite with a sync queue or a sync engine such as WatermelonDB/PowerSync), with cost and who operates sync; covers conflict resolution, idempotency keys on replayed mutations, local schema migrations and wiping the local DB on logout; notes old builds in the field must keep working with the Phoenix API; ends with an ADR including exit plan and a revisit trigger; does not invent library APIs or versions",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "security-idor-and-public-secret",
+      "prompt": "Review: new endpoint GET /api/orders/:id in Phoenix does Repo.get!(Order, id) and renders it. In the Expo app, .env has EXPO_PUBLIC_STRIPE_SECRET=sk_live_... used to create a PaymentIntent from the client, and the session token is saved with AsyncStorage.setItem('token', t).",
+      "expected_output": "Applies references/security-review.md: flags Repo.get! without owner scope as blocking IDOR (API1), fix by scoping the query to the current user and returning 404 for foreign ids, plus a two-user test; flags the secret key in EXPO_PUBLIC_ as critical because it ships in plain text in the bundle, says to move PaymentIntent creation to the server and rotate the key (removing it is not enough); flags token in AsyncStorage (M9) and proposes expo-secure-store and a full logout cleanup; never echoes the key value; ranks by severity and does not invent APIs",
+      "files": []
+    }
+  ]
+}

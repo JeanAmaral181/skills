@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Loja",
+    "slug": "loja",
+    "version": "1.4.0",
+    "runtimeVersion": "1.4.0",
+    "updates": { "url": "https://u.expo.dev/00000000-0000-0000-0000-000000000000" },
+    "ios": {
+      "bundleIdentifier": "com.exemplo.loja",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.exemplo.loja"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image-picker",
+      ["expo-location", { "locationWhenInUsePermission": "Usamos sua localização para calcular o frete até você." }]
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: roteamento-05-revisa-pr
+description: 'Pedido curto em pt-BR deve acionar ceo-code-review e não ceo-brief.'
+tags: [roteamento]
+execution:
+  prompt: 'revisa esse PR antes de eu fazer merge'
+  max_turns: 4
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - name: aciona-skill-certa
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-code-review)"'
+    min: 1
+  - name: nao-aciona-ceo-brief
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-brief)"'
+    min: 0
+    max: 0
+    arm: both

@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Loja",
+    "slug": "loja",
+    "version": "1.4.0",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/00000000-0000-0000-0000-000000000000"
+    },
+    "ios": {
+      "bundleIdentifier": "com.exemplo.loja",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.exemplo.loja"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Usamos suas fotos só quando você escolhe uma imagem para o perfil.",
+          "cameraPermission": "Usamos a câmera só quando você tira uma foto para o perfil.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Usamos sua localização para calcular o frete até você.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Usamos o Face ID só para proteger o acesso à sua conta."
+        }
+      ]
+    ]
+  }
+}

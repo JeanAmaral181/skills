@@ -1,0 +1,58 @@
+{
+  "cost_inventory": {
+    "esperados": 25,
+    "achados": 25,
+    "verdadeiros": 25,
+    "precisao": 1.0,
+    "recall": 1.0
+  },
+  "detect_stack": {
+    "esperados": 8,
+    "achados": 8,
+    "verdadeiros": 8,
+    "precisao": 1.0,
+    "recall": 1.0
+  },
+  "dup_scan": {
+    "esperados": 4,
+    "achados": 4,
+    "verdadeiros": 4,
+    "precisao": 1.0,
+    "recall": 1.0
+  },
+  "expo_check": {
+    "esperados": 3,
+    "achados": 3,
+    "verdadeiros": 3,
+    "precisao": 1.0,
+    "recall": 1.0
+  },
+  "onboarding_scan": {
+    "esperados": 7,
+    "achados": 7,
+    "verdadeiros": 7,
+    "precisao": 1.0,
+    "recall": 1.0
+  },
+  "pii_scan": {
+    "esperados": 10,
+    "achados": 10,
+    "verdadeiros": 10,
+    "precisao": 1.0,
+    "recall": 1.0
+  },
+  "preflight": {
+    "esperados": 9,
+    "achados": 9,
+    "verdadeiros": 9,
+    "precisao": 1.0,
+    "recall": 1.0
+  },
+  "ugly_scan": {
+    "esperados": 12,
+    "achados": 12,
+    "verdadeiros": 12,
+    "precisao": 1.0,
+    "recall": 1.0
+  }
+}

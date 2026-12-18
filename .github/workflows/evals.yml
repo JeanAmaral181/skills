@@ -1,0 +1,71 @@
+name: Evals (LLM, pago)
+
+# Camada paga: roda evals/cases com `claude plugin eval` só quando alguém pede ou numa tag
+# de versão. A camada grátis (scanners x defeitos plantados) roda em todo PR no ci.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Modelo fixo do agente (o mesmo entre versões para comparar)
+        default: claude-sonnet-5
+      max_cost_usd:
+        description: Teto de custo da rodada em USD (passou, para e grava parcial)
+        default: "10"
+      runs:
+        description: Execuções por caso
+        default: "1"
+      tag:
+        description: "Filtro de casos: roteamento, comportamento, ceo-ux... (vazio = todos)"
+        default: ""
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MODEL: ${{ inputs.model || 'claude-sonnet-5' }}
+      MAX_COST_USD: ${{ inputs.max_cost_usd || '10' }}
+      RUNS: ${{ inputs.runs || '1' }}
+      CASE_TAG: ${{ inputs.tag || '' }}
+      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || format('manual-{0}', github.run_id) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Check secret
+        run: test -n "$ANTHROPIC_API_KEY" || { echo "secret ANTHROPIC_API_KEY não configurado"; exit 1; }
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.352
+      - name: Build eval plugin (all ceo-* skills + evals/cases + fixtures)
+        run: |
+          bash evals/montar_plugin.sh "$RUNNER_TEMP/ceo-skills-eval"
+          claude plugin validate "$RUNNER_TEMP/ceo-skills-eval"
+      - name: Run evals
+        run: |
+          mkdir -p evals/results
+          tag_args=()
+          [ -n "$CASE_TAG" ] && tag_args=(--tag "$CASE_TAG")
+          claude plugin eval "$RUNNER_TEMP/ceo-skills-eval" \
+            --trust-plugin --no-publish --ablation none \
+            --model "$MODEL" --max-cost-usd "$MAX_COST_USD" --runs "$RUNS" \
+            "${tag_args[@]}" \
+            --json "evals/results/$VERSION.json" \
+            --report "evals/results/$VERSION.html"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evals-${{ env.VERSION }}
+          path: evals/results/
+          if-no-files-found: warn

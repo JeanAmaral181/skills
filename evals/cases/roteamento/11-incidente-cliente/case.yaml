@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: roteamento-11-incidente-cliente
+description: 'Pedido curto em pt-BR deve acionar ceo-incident e não ceo-brief.'
+tags: [roteamento]
+execution:
+  prompt: 'explica o incidente de ontem pro cliente'
+  max_turns: 4
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - name: aciona-skill-certa
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-incident)"'
+    min: 1
+  - name: nao-aciona-ceo-brief
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(?:ceo-brief)"'
+    min: 0
+    max: 0
+    arm: both

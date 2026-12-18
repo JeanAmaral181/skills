@@ -1,0 +1,165 @@
+id,service,category,plan,metric,included,price_low,price_high,currency,unit,includes,source,checked_on
+EAS-FREE,Expo EAS,build e update,Free,base,,0,0,USD,month,15 builds Android e 15 iOS por mês; updates para 1.000 MAU; 60 min de CI/CD Workflows; 100 GiB de banda; 20 GiB de storage; fila de baixa prioridade; sem excedente,https://expo.dev/pricing,2026-12-11
+EAS-STARTER,Expo EAS,build e update,Starter,base,,19,19,USD,month,US$19 mais uso; US$45 de crédito de build por mês; 3.000 MAU de update; 100 GiB de banda; 20 GiB de storage,https://expo.dev/pricing,2026-12-11
+EAS-STARTER-BUILD,Expo EAS,build e update,Starter,builds,0,1,4,USD,build,Android médio 1; Android grande 2; iOS médio 2; iOS grande 4; o crédito de US$45 abate antes,https://expo.dev/pricing,2026-12-11
+EAS-STARTER-CREDIT,Expo EAS,build e update,Starter,credit,,45,45,USD,builds,crédito mensal de build que abate o custo de builds; não vira dinheiro nem acumula,https://expo.dev/pricing,2026-12-11
+EAS-STARTER-MAU,Expo EAS,build e update,Starter,mau,3000,0.005,0.005,USD,mau,usuário que recebeu update no mês acima da franquia; 0.005 de 3.001 a 200 mil e cai por faixa depois (0.00375 até 500 mil ... 0.00085 acima de 100 milhões); cada um traz 40 MiB de banda,https://expo.dev/pricing,2026-12-11
+EAS-STARTER-EGRESS,Expo EAS,build e update,Starter,egress_gb,100,0.10,0.10,USD,GiB,banda de update acima da franquia,https://expo.dev/pricing,2026-12-11
+EAS-STARTER-STORAGE,Expo EAS,build e update,Starter,storage_gb,20,0.05,0.05,USD,GiB,storage de build e update acima da franquia,https://expo.dev/pricing,2026-12-11
+EAS-PROD,Expo EAS,build e update,Production,base,,199,199,USD,month,US$199 mais uso; US$225 de crédito de build por mês; 50.000 MAU de update; 1 TiB de banda; 1 TiB de storage; 15 builds simultâneos (até 10 em macOS),https://expo.dev/pricing,2026-12-11
+EAS-PROD-BUILD,Expo EAS,build e update,Production,builds,0,1,4,USD,build,mesmo preço por build; o crédito de US$225 abate antes,https://expo.dev/pricing,2026-12-11
+EAS-PROD-CREDIT,Expo EAS,build e update,Production,credit,,225,225,USD,builds,crédito mensal de build que abate o custo de builds e expira no ciclo,https://expo.dev/pricing,2026-12-11
+EAS-PROD-MAU,Expo EAS,build e update,Production,mau,50000,0.005,0.005,USD,mau,usuário que recebeu update acima da franquia; 0.005 até 200 mil e cai por faixa depois,https://expo.dev/pricing,2026-12-11
+EAS-PROD-EGRESS,Expo EAS,build e update,Production,egress_gb,1024,0.10,0.10,USD,GiB,banda de update acima de 1 TiB,https://expo.dev/pricing,2026-12-11
+EAS-PROD-STORAGE,Expo EAS,build e update,Production,storage_gb,1024,0.05,0.05,USD,GiB,storage acima de 1 TiB,https://expo.dev/pricing,2026-12-11
+EAS-WF-FREE,Expo EAS,CI/CD,Free,workflow_minutes,60,0,0,USD,minute,até 60 min por mês de CI/CD Workflows; job de build conta como build; o Free não paga excedente,https://expo.dev/pricing,2026-12-11
+EAS-WF-LINUX,Expo EAS,CI/CD,Planos pagos,workflow_minutes,0,0.018,0.040,USD,minute,Linux medium 0.018; medium com virtualização aninhada 0.020; large 0.035; large aninhada 0.040; para jobs que não são build,https://expo.dev/pricing,2026-12-11
+EAS-WF-MACOS,Expo EAS,CI/CD,Planos pagos,workflow_minutes_macos,0,0.075,0.150,USD,minute,macOS medium 0.075; macOS large 0.150; para jobs que não são build,https://expo.dev/pricing,2026-12-11
+EAS-MAESTRO,Expo EAS,CI/CD,Planos pagos,maestro_jobs,0,0.05,0.05,USD,job,job de teste E2E Maestro mais os minutos de CI/CD dele; não existe no Free,https://expo.dev/pricing,2026-12-11
+EAS-PUSH,Expo EAS,push,Qualquer plano,push_notifications,,0,0,USD,notification,serviço de push da Expo sem custo; até 600 notificações por segundo por projeto; payload de até 4 KiB,https://docs.expo.dev/push-notifications/faq/,2026-12-11
+APPLE-DEV,Apple App Store,conta de loja,Apple Developer Program,base,,99,99,USD,year,anuidade da conta de desenvolvedor; isenção para ONG; educação e governo,https://developer.apple.com/programs/whats-included/,2026-12-11
+PLAY-REG,Google Play,conta de loja,Play Console,base,,25,25,USD,once,taxa única de registro da conta (não é mensal),https://support.google.com/googleplay/android-developer/answer/6112435?hl=en,2026-12-11
+GHA-FREE-LINUX,GitHub Actions,CI,Free,ci_minutes,2000,0.006,0.006,USD,minute,repo privado; runner Linux 2-core; franquia agora em dinheiro: US$12 por mês (2.000 min de Linux) num pool que macOS e Windows também consomem; repo público em runner padrão não cobra,https://docs.github.com/en/billing/concepts/product-billing/github-actions,2026-12-11
+GHA-PRO-LINUX,GitHub Actions,CI,Pro,ci_minutes,3000,0.006,0.006,USD,minute,repo privado; runner Linux 2-core; franquia de US$18 por mês (3.000 min de Linux) num pool compartilhado com macOS e Windows,https://docs.github.com/en/billing/concepts/product-billing/github-actions,2026-12-11
+GHA-TEAM-LINUX,GitHub Actions,CI,Team,ci_minutes,3000,0.006,0.006,USD,minute,repo privado; runner Linux 2-core; franquia de US$18 por mês (3.000 min de Linux) num pool compartilhado com macOS e Windows,https://docs.github.com/en/billing/concepts/product-billing/github-actions,2026-12-11
+GHA-MACOS,GitHub Actions,CI,Qualquer plano,ci_minutes_macos,0,0.062,0.062,USD,minute,runner macOS 3 ou 4-core; abate do mesmo pool em US$ da franquia (Free US$12 dá cerca de 193 min se não houver Linux); aqui a franquia fica fora (pior caso); macOS 12-core 0.077 e M2 Pro 0.102,https://docs.github.com/en/billing/reference/actions-runner-pricing,2026-12-11
+GHA-STORAGE,GitHub Actions,CI,Free,storage_gb,0.5,0.25,0.25,USD,GB-month,artifacts e Packages acima da franquia; cache tem 10 GB por repo à parte,https://docs.github.com/en/billing/concepts/product-billing/github-actions,2026-12-11
+FLY-256,Fly.io,hospedagem,shared-cpu-1x 256MB,compute_month,0,2.19,2.19,USD,instance-month,ligada o mês todo em iad ou ewr (as regiões mais baratas); outras regiões custam mais; cobra por segundo ligada,https://docs.fly.io/about/pricing/,2026-12-11
+FLY-1GB,Fly.io,hospedagem,shared-cpu-1x 1GB,compute_month,0,6.70,6.70,USD,instance-month,ligada o mês todo em iad ou ewr; outras regiões custam mais (fra 7.73; sin 8.50),https://docs.fly.io/about/pricing/,2026-12-11
+FLY-256-GRU,Fly.io,hospedagem,shared-cpu-1x 256MB gru,compute_month,0,3.54,3.54,USD,instance-month,ligada o mês todo em São Paulo (gru); multiplicador regional de 1.615 sobre iad e ewr calculado pela tabela da própria página,https://docs.fly.io/about/pricing/,2026-12-11
+FLY-1GB-GRU,Fly.io,hospedagem,shared-cpu-1x 1GB gru,compute_month,0,10.82,10.82,USD,instance-month,ligada o mês todo em São Paulo (gru); multiplicador regional de 1.615 sobre iad e ewr calculado pela tabela da própria página,https://docs.fly.io/about/pricing/,2026-12-11
+FLY-EGRESS,Fly.io,hospedagem,Pay as you go,egress_gb,0,0.02,0.04,USD,GB,0.02 América do Norte e Europa; 0.04 América do Sul e Ásia-Pacífico; 0.12 África e Índia; entrada grátis,https://docs.fly.io/about/pricing/,2026-12-11
+FLY-VOLUME,Fly.io,hospedagem,Pay as you go,storage_gb,0,0.15,0.15,USD,GB-month,volume provisionado; cobra mesmo solto ou com a máquina parada,https://docs.fly.io/about/pricing/,2026-12-11
+FLY-MPG-DEV,Fly.io,banco,Managed Postgres Developer,db_month,0,4,4,USD,db-month,plano mais barato do Postgres gerenciado; storage incluído até 5 GB,https://docs.fly.io/about/pricing/,2026-12-11
+FLY-MPG,Fly.io,banco,Managed Postgres Basic,db_month,0,38,38,USD,db-month,plano mais barato; storage à parte,https://docs.fly.io/about/pricing/,2026-12-11
+FLY-MPG-DISK,Fly.io,banco,Managed Postgres Basic,db_disk_gb,0,0.28,0.28,USD,GB-month,disco do Postgres gerenciado,https://docs.fly.io/about/pricing/,2026-12-11
+RW-FREE,Railway,hospedagem,Free,base,,0,0,USD,month,US$5 de uso incluído por mês sem cartão; serviços dormem sem tráfego e acordam na requisição; 1 projeto com até 3 serviços; trial com crédito único de US$5 por 30 dias,https://railway.com/pricing,2026-12-11
+RW-HOBBY,Railway,hospedagem,Hobby,base,,5,5,USD,month,US$5 de uso incluído por mês (abate RAM; CPU; egress e volume),https://railway.com/pricing,2026-12-11
+RW-PRO,Railway,hospedagem,Pro,base,,20,20,USD,month,US$20 de uso incluído por mês; assentos ilimitados; preço por workspace,https://railway.com/pricing,2026-12-11
+RW-RAM,Railway,hospedagem,Uso,ram_gb_month,0,10,10,USD,GB-month,cobrado por segundo; serviço dormindo (Serverless) pode reduzir o custo,https://railway.com/pricing,2026-12-11
+RW-CPU,Railway,hospedagem,Uso,vcpu_month,0,20,20,USD,vCPU-month,cobrado por segundo,https://railway.com/pricing,2026-12-11
+RW-EGRESS,Railway,hospedagem,Uso,egress_gb,0,0.05,0.05,USD,GB,preço único,https://railway.com/pricing,2026-12-11
+RW-VOLUME,Railway,hospedagem,Uso,storage_gb,0,0.15,0.15,USD,GB-month,volume; object storage custa 0.015 por GB-mês com egress grátis,https://railway.com/pricing,2026-12-11
+RENDER-FREE,Render,hospedagem,Free web service,compute_month,0,0,0,USD,instance-month,750 h por mês por workspace; dorme após 15 min sem tráfego; acorda em cerca de 1 min,https://render.com/docs/free,2026-12-11
+RENDER-STARTER,Render,hospedagem,Starter,compute_month,0,7,7,USD,instance-month,0.5 CPU e 512 MB; a página agora chama de 0.5c-512mb,https://render.com/pricing,2026-12-11
+RENDER-STANDARD,Render,hospedagem,Standard,compute_month,0,25,25,USD,instance-month,1 CPU e 2 GB; a página agora chama de 1c-2g,https://render.com/pricing,2026-12-11
+RENDER-PG-256,Render,banco,Postgres Basic-256mb,db_month,0,6,6,USD,db-month,0.1 CPU e 256 MB; 100 conexões; disco à parte (RENDER-PG-DISK); a página agora chama de 0.1c-256mb,https://render.com/pricing,2026-12-11
+RENDER-PG-1GB,Render,banco,Postgres Basic-1gb,db_month,0,19,19,USD,db-month,0.5 CPU e 1 GB; 100 conexões; disco à parte (RENDER-PG-DISK); a página agora chama de 0.5c-1g,https://render.com/pricing,2026-12-11
+RENDER-PG-FREE,Render,banco,Postgres Free,db_month,0,0,0,USD,db-month,1 GB fixo de storage; expira em 30 dias; 14 dias de carência antes de apagar,https://render.com/docs/free,2026-12-11
+RENDER-PG-DISK,Render,banco,Postgres pago,db_disk_gb,0,0.30,0.30,USD,GB-month,storage expansível do Postgres; igual em todos os workspaces; disco de serviço custa 0.25 por GB-mês,https://render.com/pricing,2026-12-11
+RENDER-PRO,Render,hospedagem,Pro workspace,base,,25,25,USD,month,fixo; membros ilimitados; computação à parte,https://render.com/changelog/updated-plans-for-render-workspaces,2026-12-11
+RENDER-EGRESS,Render,hospedagem,Hobby workspace,egress_gb,5,0.15,0.15,USD,GB,incluído: Hobby 5 GB; Pro 25 GB; Scale 1 TB,https://render.com/docs/outbound-bandwidth,2026-12-11
+VERCEL-HOBBY,Vercel,hospedagem,Hobby,base,,0,0,USD,month,grátis; para no limite incluído; 100 GB de Fast Data Transfer,https://vercel.com/pricing,2026-12-11
+VERCEL-PRO,Vercel,hospedagem,Pro,base,,20,20,USD,month,taxa da plataforma com US$20 de crédito de uso; times Pro novos vêm com orçamento sob demanda de US$200 que só avisa; pausa só com Pause production ligado,https://vercel.com/pricing,2026-12-11
+VERCEL-PRO-SEAT,Vercel,hospedagem,Pro,seats,0,20,20,USD,seat-month,cada assento Developer adicional,https://vercel.com/pricing,2026-12-11
+VERCEL-PRO-FDT,Vercel,hospedagem,Pro,egress_gb,1000,0.15,0.35,USD,GB,1 TB incluído no tier grátis do Flat Rate CDN (com 1 milhão de requisições); sob demanda de 0.15 a 0.35 por GB conforme a região,https://vercel.com/docs/pricing/regional-pricing,2026-12-11
+HEROKU-ECO,Heroku,hospedagem,Eco,base,,5,5,USD,month,dyno que dorme após 30 min sem atividade,https://www.heroku.com/pricing,2026-12-11
+HEROKU-BASIC,Heroku,hospedagem,Basic,compute_month,0,7,7,USD,instance-month,dyno que não dorme,https://www.heroku.com/pricing,2026-12-11
+HEROKU-STD1X,Heroku,hospedagem,Standard-1X,compute_month,0,25,25,USD,instance-month,dyno de produção,https://www.heroku.com/pricing,2026-12-11
+HEROKU-PG-E0,Heroku,banco,Postgres Essential-0,db_month,0,5,5,USD,db-month,1 GB de storage; Essential-1 custa US$9 com 10 GB,https://elements.heroku.com/addons/heroku-postgresql,2026-12-11
+GIGALIXIR-FREE,Gigalixir,hospedagem,Free,base,,0,0,USD,month,1 réplica de 0.5 GB; app vai a zero sem deploy por 30 dias; Postgres grátis limitado a 10 mil linhas e 2 conexões,https://www.gigalixir.com/pricing,2026-12-11
+GIGALIXIR-STD,Gigalixir,hospedagem,Standard,ram_gb_month,0,50,50,USD,GB-month,memória provisionada por réplica; mínimo de 0.2 GB (US$10 por mês); números da calculadora da página oficial,https://www.gigalixir.com/pricing,2026-12-11
+GIGALIXIR-PG-06,Gigalixir,banco,Postgres Standard 0.6 GB,db_month,0,25,25,USD,db-month,menor tier pago (1.7 GB sai 50; 4 GB sai 100); backup diário com 7 dias; HA dobra o preço; storage por tier não publicado,https://www.gigalixir.com/pricing,2026-12-11
+SUPA-FREE,Supabase,backend,Free,base,,0,0,USD,month,2 projetos; pausa após 1 semana sem atividade; 500 MB de banco; 1 GB de arquivos; 50.000 MAU; 5 GB de egress mais 5 GB em cache,https://supabase.com/pricing,2026-12-11
+SUPA-PRO,Supabase,backend,Pro,base,,25,25,USD,month,a partir de US$25; US$10 de crédito de compute (1 instância Micro); spend cap ligado por padrão,https://supabase.com/pricing,2026-12-11
+SUPA-PRO-MAU,Supabase,backend,Pro,mau,100000,0.00325,0.00325,USD,mau,MAU de Auth acima da franquia,https://supabase.com/pricing,2026-12-11
+SUPA-PRO-EGRESS,Supabase,backend,Pro,egress_gb,250,0.03,0.09,USD,GB,0.09 sem cache; 0.03 com cache (mais 250 GB de egress em cache incluídos),https://supabase.com/pricing,2026-12-11
+SUPA-PRO-DBDISK,Supabase,backend,Pro,db_disk_gb,8,0.125,0.125,USD,GB-month,disco do banco por projeto,https://supabase.com/pricing,2026-12-11
+SUPA-PRO-FILES,Supabase,backend,Pro,storage_gb,100,0.0213,0.0213,USD,GB-month,armazenamento de arquivos,https://supabase.com/pricing,2026-12-11
+SUPA-SMALL,Supabase,backend,Pro compute Small,compute_month,0,15,15,USD,instance-month,2 GB de RAM; CPU compartilhada; 90 conexões; 0.0206 por hora; o crédito de US$10 do Pro abate,https://supabase.com/docs/guides/platform/compute-and-disk,2026-12-11
+NEON-FREE,Neon,banco,Free,base,,0,0,USD,month,100 CU-hora por projeto por mês; 1 GB de storage por projeto; 5 GB de egress por projeto; escala a zero após 5 min; até 2 CU (8 GB de RAM),https://neon.com/pricing,2026-12-11
+NEON-LAUNCH-CU,Neon,banco,Launch,compute_hours,0,0.106,0.106,USD,CU-hour,sem mínimo mensal; até 16 CU; escala a zero após 5 min,https://neon.com/pricing,2026-12-11
+NEON-LAUNCH-STORAGE,Neon,banco,Launch,storage_gb,0,0.35,0.35,USD,GB-month,storage do banco; histórico de restauração cobra 0.20 por GB-mês de mudanças,https://neon.com/pricing,2026-12-11
+NEON-LAUNCH-EGRESS,Neon,banco,Launch,egress_gb,500,0.09,0.09,USD,GB,500 GB por projeto incluídos,https://neon.com/pricing,2026-12-11
+FB-SPARK,Firebase,backend,Spark,base,,0,0,USD,month,cotas grátis; no Blaze o excedente segue o preço do Google Cloud; FCM sem custo,https://firebase.google.com/pricing,2026-12-11
+FB-FS-READS,Firebase,backend,Firestore Blaze,reads_100k,15,0.03,0.06,USD,100k leituras,50 mil por dia grátis (cerca de 1.5 milhão por mês); 0.03 em us-central1 conferido em 2026-12-11; o alto (0.06 por região) não foi reconferido: a tabela por região só carrega por JavaScript,https://cloud.google.com/firestore/pricing,2026-12-11
+FB-FS-WRITES,Firebase,backend,Firestore Blaze,writes_100k,6,0.09,0.18,USD,100k escritas,20 mil por dia grátis (cerca de 600 mil por mês); 0.09 em us-central1 conferido em 2026-12-11; o alto (0.18 por região) não foi reconferido: a tabela por região só carrega por JavaScript,https://cloud.google.com/firestore/pricing,2026-12-11
+FB-FS-EGRESS,Firebase,backend,Firestore Blaze,egress_gb,10,0.12,0.12,USD,GiB,10 GiB por mês grátis; 0.12 de 10 a 1024 GiB,https://cloud.google.com/firestore/pricing,2026-12-11
+FB-AUTH-IP,Firebase,backend,Auth com Identity Platform,mau,50000,0.0046,0.0055,USD,mau,0.0055 de 50 mil a 100 mil; 0.0046 de 100 mil a 1 milhão; SMS à parte,https://cloud.google.com/identity-platform/pricing,2026-12-11
+S3-STORAGE,AWS S3,arquivos,S3 Standard,storage_gb,0,0.023,0.0405,USD,GB-month,primeiros 50 TB por mês; 0.023 us-east-1; 0.0405 São Paulo (sa-east-1); números da AWS Price List API oficial porque a tabela da página carrega por JavaScript,https://aws.amazon.com/s3/pricing/,2026-12-11
+S3-EGRESS,AWS S3,arquivos,S3 Standard,egress_gb,100,0.09,0.15,USD,GB,100 GB por mês grátis somando todos os serviços AWS; 0.09 us-east-1; 0.15 São Paulo (até 10 TB),https://aws.amazon.com/s3/pricing/,2026-12-11
+CF-PAYG,AWS CloudFront,CDN,Pay as you go,egress_gb,1000,0.085,0.110,USD,GB,1 TB e 10 milhões de requisições grátis por mês; 0.085 EUA; 0.110 América do Sul (até 10 TB),https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/,2026-12-11
+CF-FLAT-FREE,AWS CloudFront,CDN,Flat-rate Free,base,,0,0,USD,month,1 milhão de requisições; 100 GB de transferência; 5 GB de S3; sem cobrança de excedente,https://aws.amazon.com/cloudfront/pricing/,2026-12-11
+CF-FLAT-PRO,AWS CloudFront,CDN,Flat-rate Pro,base,,15,15,USD,month,10 milhões de requisições; 50 TB de transferência; 50 GB de S3; sem cobrança de excedente; Business sai 200 e Premium 1000 por mês,https://aws.amazon.com/cloudfront/pricing/,2026-12-11
+R2-STORAGE,Cloudflare R2,arquivos,Standard,storage_gb,10,0.0185,0.0185,USD,GB-month,10 GB-mês grátis; a tarifa subiu de 0.015 para 0.0185 conforme a data da assinatura ou renovação; Infrequent Access sai 0.01,https://developers.cloudflare.com/r2/pricing/,2026-12-11
+R2-EGRESS,Cloudflare R2,arquivos,Standard,egress_gb,0,0,0,USD,GB,saída para a internet gratuita,https://developers.cloudflare.com/r2/pricing/,2026-12-11
+R2-OPS-A,Cloudflare R2,arquivos,Standard,class_a_1m,1,4.50,4.50,USD,1M requests,operações Classe A (escrita e listagem); 1 milhão grátis por mês,https://developers.cloudflare.com/r2/pricing/,2026-12-11
+R2-OPS-B,Cloudflare R2,arquivos,Standard,class_b_1m,10,0.36,0.36,USD,1M requests,operações Classe B (leitura); 10 milhões grátis por mês,https://developers.cloudflare.com/r2/pricing/,2026-12-11
+CFW-FREE,Cloudflare Workers,hospedagem,Free,base,,0,0,USD,month,100 mil requisições por dia,https://developers.cloudflare.com/workers/platform/pricing/,2026-12-11
+CFW-PAID,Cloudflare Workers,hospedagem,Paid,base,,5,5,USD,month,mínimo de 5 por conta; 10 milhões de requisições e 30 milhões de ms de CPU por mês; 0.02 por milhão de ms de CPU extra,https://developers.cloudflare.com/workers/platform/pricing/,2026-12-11
+CFW-PAID-REQ,Cloudflare Workers,hospedagem,Paid,requests_1m,10,0.30,0.30,USD,1M requests,10 milhões incluídos no plano Paid,https://developers.cloudflare.com/workers/platform/pricing/,2026-12-11
+SENTRY-DEV,Sentry,monitoramento,Developer,base,,0,0,USD,month,grátis; 5.000 erros por mês,https://sentry.io/pricing/,2026-12-11
+SENTRY-TEAM,Sentry,monitoramento,Team,base,,26,29,USD,month,26 no anual; 29 no mensal; 50 mil erros; teto e aviso de gasto,https://sentry.io/pricing/,2026-12-11
+SENTRY-BUSINESS,Sentry,monitoramento,Business,base,,80,89,USD,month,80 no anual; 89 no mensal; 50 mil erros,https://sentry.io/pricing/,2026-12-11
+SENTRY-TEAM-ERRORS,Sentry,monitoramento,Team,errors_1k,50,0.3625,0.3625,USD,1k errors,excedente pay-as-you-go na primeira faixa (50 a 100 mil); cai por faixa até 0.15 acima de 20 milhões; reservado sai 0.29 a 0.12; o que passa do orçamento é descartado sem cobrança,https://docs.sentry.io/pricing/,2026-12-11
+SENTRY-BUSINESS-ERRORS,Sentry,monitoramento,Business,errors_1k,50,1.1125,1.1125,USD,1k errors,excedente pay-as-you-go na primeira faixa (50 a 100 mil); cai por faixa até 0.30 acima de 20 milhões; reservado sai 0.89 a 0.24,https://docs.sentry.io/pricing/,2026-12-11
+DD-FREE,Datadog,monitoramento,Free,hosts,5,0,0,USD,host-month,até 5 hosts; retenção de métricas de 1 dia,https://www.datadoghq.com/pricing/,2026-12-11
+DD-PRO,Datadog,monitoramento,Infrastructure Pro,hosts,0,15,18,USD,host-month,15 no anual; 18 sob demanda,https://www.datadoghq.com/pricing/,2026-12-11
+DD-LOGS,Datadog,monitoramento,Logs,logs_gb,0,0.10,0.10,USD,GB,a partir de 0.10 por GB ingerido ou varrido por mês,https://www.datadoghq.com/pricing/,2026-12-11
+POSTHOG-EVENTS,PostHog,analytics,Product analytics,events_1m,1,50,50,USD,1M events,1 milhão de eventos grátis por mês; 50 por milhão na primeira faixa (1 a 2 milhões) caindo por faixa até 9 acima de 250 milhões; replay com 5 mil gravações grátis,https://posthog.com/pricing,2026-12-11
+RESEND-FREE,Resend,email,Free,base,,0,0,USD,month,3 mil e-mails por mês; limite de 100 por dia,https://resend.com/pricing,2026-12-11
+RESEND-PRO,Resend,email,Pro,base,,20,20,USD,month,50 mil e-mails por mês; a faixa de 100 mil sai 35; o plano Scale vai de 90 a 1150,https://resend.com/pricing,2026-12-11
+RESEND-PRO-EMAILS,Resend,email,Pro,emails_1k,50,0.90,0.90,USD,1k emails,excedente acima dos 50 mil do Pro,https://resend.com/pricing,2026-12-11
+SENDGRID-TRIAL,SendGrid,email,Free Trial,base,,0,0,USD,month,100 e-mails por dia durante 60 dias,https://www.twilio.com/en-us/products/email-api/pricing,2026-12-11
+SENDGRID-ESSENTIALS,SendGrid,email,Essentials,base,,19.95,19.95,USD,month,a partir de 19.95; preço final depende do volume; a página não publica a cota de e-mails incluída,https://www.twilio.com/en-us/products/email-api/pricing,2026-12-11
+SENDGRID-PRO,SendGrid,email,Pro,base,,89.95,89.95,USD,month,a partir de 89.95; IP dedicado incluído; a página não publica a cota de e-mails incluída,https://www.twilio.com/en-us/products/email-api/pricing,2026-12-11
+TWILIO-SMS-BR,Twilio SMS,sms,Pay as you go,sms,0,0.0599,0.0599,USD,SMS,SMS de saída para o Brasil; mesmo preço em todas as operadoras; cobrado por segmento; 0.001 por mensagem que falha; pode haver taxa de operadora à parte,https://www.twilio.com/en-us/sms/pricing/br,2026-12-11
+ZENVIA-SMS,Zenvia,sms,Starter com pacote de canais,sms,0,0.07,0.10,BRL,SMS,0.10 no pacote de 100 BRL até 0.07 no pacote de 2000 BRL; Starter sem mensalidade; Enterprise sob consulta; a página escreve R$ 0.1000 sem dizer a vírgula,https://www.zenvia.com/precos/,2026-12-11
+ANT-FABLE-IN,Anthropic API,ia,Claude Fable 5.1,input_mtok,0,10,10,USD,MTok,entrada,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-FABLE-OUT,Anthropic API,ia,Claude Fable 5.1,output_mtok,0,50,50,USD,MTok,saída,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-FABLE-CR,Anthropic API,ia,Claude Fable 5.1,cache_read_mtok,0,0.25,0.25,USD,MTok,leitura de cache,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-FABLE-CW,Anthropic API,ia,Claude Fable 5.1,cache_write_mtok,0,12.50,20,USD,MTok,escrita de cache: 5 min (baixo) e 1 h (alto),https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-FABLE52-IN,Anthropic API,ia,Claude Fable 5.2,input_mtok,0,8,8,USD,MTok,entrada; topo de linha mais novo e mais barato que o Fable 5.1,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-FABLE52-OUT,Anthropic API,ia,Claude Fable 5.2,output_mtok,0,40,40,USD,MTok,saída,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-FABLE52-CR,Anthropic API,ia,Claude Fable 5.2,cache_read_mtok,0,0.20,0.20,USD,MTok,leitura de cache,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-FABLE52-CW,Anthropic API,ia,Claude Fable 5.2,cache_write_mtok,0,10,16,USD,MTok,escrita de cache: 5 min (baixo) e 1 h (alto),https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-OPUS-IN,Anthropic API,ia,Claude Opus 5.5,input_mtok,0,4,4,USD,MTok,entrada,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-OPUS-OUT,Anthropic API,ia,Claude Opus 5.5,output_mtok,0,20,20,USD,MTok,saída,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-OPUS-CR,Anthropic API,ia,Claude Opus 5.5,cache_read_mtok,0,0.20,0.20,USD,MTok,leitura de cache,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-OPUS-CW,Anthropic API,ia,Claude Opus 5.5,cache_write_mtok,0,5,8,USD,MTok,escrita de cache: 5 min (baixo) e 1 h (alto),https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-SONNET-IN,Anthropic API,ia,Claude Sonnet 5.5,input_mtok,0,2,2,USD,MTok,entrada,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-SONNET-OUT,Anthropic API,ia,Claude Sonnet 5.5,output_mtok,0,10,10,USD,MTok,saída,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-SONNET-CR,Anthropic API,ia,Claude Sonnet 5.5,cache_read_mtok,0,0.10,0.10,USD,MTok,leitura de cache,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-SONNET-CW,Anthropic API,ia,Claude Sonnet 5.5,cache_write_mtok,0,2.50,4,USD,MTok,escrita de cache: 5 min (baixo) e 1 h (alto),https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-HAIKU-IN,Anthropic API,ia,Claude Haiku 5.5,input_mtok,0,0.10,0.50,USD,MTok,baixo: prompt até 100 mil tokens (cache conta no tamanho); alto: acima,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-HAIKU-OUT,Anthropic API,ia,Claude Haiku 5.5,output_mtok,0,0.50,2.50,USD,MTok,baixo: prompt até 100 mil tokens; alto: acima,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-HAIKU-CR,Anthropic API,ia,Claude Haiku 5.5,cache_read_mtok,0,0.01,0.05,USD,MTok,baixo: prompt até 100 mil tokens; alto: acima,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+ANT-HAIKU-CW,Anthropic API,ia,Claude Haiku 5.5,cache_write_mtok,0,0.125,1,USD,MTok,baixo: 5 min até 100 mil tokens; alto: 1 h acima,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-11
+OAI-ASTRA-IN,OpenAI API,ia,gpt-6-astra,input_mtok,0,10,20,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-ASTRA-OUT,OpenAI API,ia,gpt-6-astra,output_mtok,0,50,75,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-ASTRA-CR,OpenAI API,ia,gpt-6-astra,cache_read_mtok,0,1,2,USD,MTok,cached input curto e longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-ASTRA-CW,OpenAI API,ia,gpt-6-astra,cache_write_mtok,0,12.50,25,USD,MTok,contexto curto: escrita de 30 min (baixo) e de 12 h (alto); contexto longo (acima de 272 mil) custa o dobro,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-ASTRA62-IN,OpenAI API,ia,gpt-6.2-astra,input_mtok,0,8,16,USD,MTok,baixo: contexto curto; alto: contexto longo (acima de 272 mil),https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-ASTRA62-OUT,OpenAI API,ia,gpt-6.2-astra,output_mtok,0,40,60,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-ASTRA62-CR,OpenAI API,ia,gpt-6.2-astra,cache_read_mtok,0,0.40,0.80,USD,MTok,cached input curto e longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-ASTRA62-CW,OpenAI API,ia,gpt-6.2-astra,cache_write_mtok,0,10,20,USD,MTok,contexto curto: escrita de 30 min (baixo) e de 12 h (alto),https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL-IN,OpenAI API,ia,gpt-6.1-sol,input_mtok,0,2,4,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL-OUT,OpenAI API,ia,gpt-6.1-sol,output_mtok,0,10,15,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL-CR,OpenAI API,ia,gpt-6.1-sol,cache_read_mtok,0,0.10,0.20,USD,MTok,cached input curto e longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL-CW,OpenAI API,ia,gpt-6.1-sol,cache_write_mtok,0,2.50,5,USD,MTok,contexto curto: escrita de 30 min (baixo) e de 12 h (alto); contexto longo (acima de 272 mil) custa o dobro,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL62-IN,OpenAI API,ia,gpt-6.2-sol,input_mtok,0,2,4,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL62-OUT,OpenAI API,ia,gpt-6.2-sol,output_mtok,0,10,15,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL62-CR,OpenAI API,ia,gpt-6.2-sol,cache_read_mtok,0,0.10,0.20,USD,MTok,cached input curto e longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-SOL62-CW,OpenAI API,ia,gpt-6.2-sol,cache_write_mtok,0,2.50,5,USD,MTok,contexto curto: escrita de 30 min (baixo) e de 12 h (alto),https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-LUNA-IN,OpenAI API,ia,gpt-6-luna,input_mtok,0,0.10,0.20,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-LUNA-OUT,OpenAI API,ia,gpt-6-luna,output_mtok,0,0.50,0.75,USD,MTok,baixo: contexto curto; alto: contexto longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-LUNA-CR,OpenAI API,ia,gpt-6-luna,cache_read_mtok,0,0.01,0.02,USD,MTok,cached input curto e longo,https://developers.openai.com/api/docs/pricing,2026-12-11
+OAI-LUNA-CW,OpenAI API,ia,gpt-6-luna,cache_write_mtok,0,0.125,0.25,USD,MTok,contexto curto: escrita de 30 min (baixo) e de 12 h (alto); contexto longo (acima de 272 mil) custa o dobro,https://developers.openai.com/api/docs/pricing,2026-12-11
+GEM-CARBON-IN,Gemini API,ia,gemini-4-carbon,input_mtok,0,4,4,USD,MTok,topo de linha; substitui o gemini-4-argon (deprecated: sai em 15/12/2026 e a API redireciona para o Carbon); sem tier grátis,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-CARBON-OUT,Gemini API,ia,gemini-4-carbon,output_mtok,0,20,20,USD,MTok,inclui tokens de raciocínio,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-CARBON-CR,Gemini API,ia,gemini-4-carbon,cache_read_mtok,0,0.20,0.20,USD,MTok,só cache implícito,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-NEON-IN,Gemini API,ia,gemini-4-neon,input_mtok,0,3,3,USD,MTok,intermediário; sem tier grátis,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-NEON-OUT,Gemini API,ia,gemini-4-neon,output_mtok,0,15,15,USD,MTok,inclui tokens de raciocínio,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-NEON-CR,Gemini API,ia,gemini-4-neon,cache_read_mtok,0,0.15,0.15,USD,MTok,só cache implícito,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-HYDROGEN-IN,Gemini API,ia,gemini-4-hydrogen,input_mtok,0,1.50,1.50,USD,MTok,menor da linha Gemini 4; tier grátis existe,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-HYDROGEN-OUT,Gemini API,ia,gemini-4-hydrogen,output_mtok,0,7.50,7.50,USD,MTok,inclui tokens de raciocínio,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-HYDROGEN-CR,Gemini API,ia,gemini-4-hydrogen,cache_read_mtok,0,0.075,0.075,USD,MTok,só cache implícito,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-FLASH-IN,Gemini API,ia,gemini-3.8-flash,input_mtok,0,0.75,1.50,USD,MTok,tier grátis existe; baixo até 31/12/2026; alto a partir de 01/01/2027 (anunciado na página); o gemini-3.6-flash tem o mesmo preço,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-FLASH-OUT,Gemini API,ia,gemini-3.8-flash,output_mtok,0,3.75,7.50,USD,MTok,inclui tokens de raciocínio; baixo até 31/12/2026; alto a partir de 01/01/2027,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-FLASH-CR,Gemini API,ia,gemini-3.8-flash,cache_read_mtok,0,0.075,0.15,USD,MTok,baixo até 31/12/2026; mais armazenamento do cache de 0.50 por MTok por hora (1.00 a partir de 01/01/2027),https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-LITE-IN,Gemini API,ia,gemini-3.1-flash-lite,input_mtok,0,0.25,0.50,USD,MTok,baixo texto; imagem e vídeo; alto áudio; tier grátis existe,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-LITE-OUT,Gemini API,ia,gemini-3.1-flash-lite,output_mtok,0,1.50,1.50,USD,MTok,inclui tokens de raciocínio,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-LITE-CR,Gemini API,ia,gemini-3.1-flash-lite,cache_read_mtok,0,0.025,0.05,USD,MTok,baixo texto; alto áudio; mais armazenamento do cache de 1.00 por MTok por hora,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-LITE35-IN,Gemini API,ia,gemini-3.5-flash-lite,input_mtok,0,0.30,0.30,USD,MTok,tier grátis existe,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-LITE35-OUT,Gemini API,ia,gemini-3.5-flash-lite,output_mtok,0,2.50,2.50,USD,MTok,inclui tokens de raciocínio,https://aistudio.google.com/docs/pricing,2026-12-11
+GEM-LITE35-CR,Gemini API,ia,gemini-3.5-flash-lite,cache_read_mtok,0,0.03,0.03,USD,MTok,mais armazenamento de 1.00 por MTok por hora,https://aistudio.google.com/docs/pricing,2026-12-11

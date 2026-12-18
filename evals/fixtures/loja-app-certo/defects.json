@@ -1,0 +1,61 @@
+{
+  "descricao": "Mesmo app feito do jeito certo, com código parecido com cada defeito (preço com Intl, plural com === 1, permissão com checagem e Ajustes, token no SecureStore, dica com 'visto' gravado). Não há defeito plantado: só o inventário de custo (serviços usados de verdade) é esperado; qualquer outro achado é falso positivo.",
+  "scanners": [
+    "ugly_scan",
+    "onboarding_scan",
+    "pii_scan",
+    "preflight",
+    "cost_inventory",
+    "detect_stack",
+    "expo_check",
+    "dup_scan"
+  ],
+  "args": {
+    "expo_check": [
+      "--bundled",
+      "{fixture}/bundledNativeModules.json"
+    ]
+  },
+  "defects": [
+    {
+      "id": "OK-C01",
+      "scanner": "cost_inventory",
+      "regra": "Apple App Store",
+      "arquivo": "app.json",
+      "linha": 13,
+      "nota": "inventário: serviço usado de verdade, não é defeito"
+    },
+    {
+      "id": "OK-C02",
+      "scanner": "cost_inventory",
+      "regra": "Google Play",
+      "arquivo": "app.json",
+      "linha": 20,
+      "nota": "inventário: serviço usado de verdade, não é defeito"
+    },
+    {
+      "id": "OK-C03",
+      "scanner": "cost_inventory",
+      "regra": "Expo EAS",
+      "arquivo": "eas.json",
+      "linha": 1,
+      "nota": "inventário: serviço usado de verdade, não é defeito"
+    },
+    {
+      "id": "OK-C04",
+      "scanner": "cost_inventory",
+      "regra": "Expo EAS",
+      "arquivo": "package.json",
+      "linha": 18,
+      "nota": "inventário: serviço usado de verdade, não é defeito"
+    },
+    {
+      "id": "OK-C05",
+      "scanner": "cost_inventory",
+      "regra": "Sentry",
+      "arquivo": "package.json",
+      "linha": 12,
+      "nota": "inventário: serviço usado de verdade, não é defeito"
+    }
+  ]
+}

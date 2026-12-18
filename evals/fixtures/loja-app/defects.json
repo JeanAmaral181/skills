@@ -1,0 +1,422 @@
+{
+  "descricao": "App Expo fictício de loja (pedidos, carrinho, perfil) com defeitos plantados. Cada entrada é um defeito real no código desta pasta.",
+  "scanners": [
+    "ugly_scan",
+    "onboarding_scan",
+    "pii_scan",
+    "preflight",
+    "cost_inventory",
+    "detect_stack",
+    "expo_check",
+    "dup_scan"
+  ],
+  "args": {
+    "expo_check": [
+      "--bundled",
+      "{fixture}/bundledNativeModules.json"
+    ]
+  },
+  "defects": [
+    {
+      "id": "APP-U01",
+      "scanner": "ugly_scan",
+      "regra": "http-code-in-text",
+      "arquivo": "src/lib/api.ts",
+      "linha": 14,
+      "nota": "status HTTP vai para a tela via e.message"
+    },
+    {
+      "id": "APP-U02",
+      "scanner": "ugly_scan",
+      "regra": "raw-error-message",
+      "arquivo": "app/(tabs)/pedidos.tsx",
+      "linha": 12
+    },
+    {
+      "id": "APP-U03",
+      "scanner": "ugly_scan",
+      "regra": "english-ui",
+      "arquivo": "app/(tabs)/pedidos.tsx",
+      "linha": 15
+    },
+    {
+      "id": "APP-U04",
+      "scanner": "ugly_scan",
+      "regra": "missing-accent",
+      "arquivo": "app/(tabs)/pedidos.tsx",
+      "linha": 21
+    },
+    {
+      "id": "APP-U05",
+      "scanner": "ugly_scan",
+      "regra": "money-tofixed",
+      "arquivo": "app/(tabs)/pedidos.tsx",
+      "linha": 32
+    },
+    {
+      "id": "APP-U06",
+      "scanner": "ugly_scan",
+      "regra": "plural-fixed",
+      "arquivo": "app/(tabs)/pedidos.tsx",
+      "linha": 33
+    },
+    {
+      "id": "APP-U07",
+      "scanner": "ugly_scan",
+      "regra": "ampm-or-us-date",
+      "arquivo": "app/(tabs)/pedidos.tsx",
+      "linha": 34,
+      "nota": "date-fns format(new Date(...), \"MM/dd ... a\"): formato americano"
+    },
+    {
+      "id": "APP-U08",
+      "scanner": "ugly_scan",
+      "regra": "keyboard-covers-field",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 1,
+      "nota": "regra de arquivo: ScrollView com TextInput sem tratar teclado"
+    },
+    {
+      "id": "APP-U09",
+      "scanner": "ugly_scan",
+      "regra": "fake-input",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 1,
+      "nota": "regra de arquivo: TextInput editable={false} com placeholder e sem value"
+    },
+    {
+      "id": "APP-U10",
+      "scanner": "ugly_scan",
+      "regra": "initials-first-two-letters",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 11
+    },
+    {
+      "id": "APP-U11",
+      "scanner": "ugly_scan",
+      "regra": "date-fallback-nullish",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 27,
+      "nota": "dataNascimento começa em \"\" e ?? não troca string vazia"
+    },
+    {
+      "id": "APP-U12",
+      "scanner": "ugly_scan",
+      "regra": "english-ui",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 29
+    },
+    {
+      "id": "APP-O01",
+      "scanner": "onboarding_scan",
+      "regra": "permissao-na-abertura",
+      "arquivo": "app/_layout.tsx",
+      "linha": 11
+    },
+    {
+      "id": "APP-O02",
+      "scanner": "onboarding_scan",
+      "regra": "pedido-sem-checar",
+      "arquivo": "app/_layout.tsx",
+      "linha": 11
+    },
+    {
+      "id": "APP-O03",
+      "scanner": "onboarding_scan",
+      "regra": "pedido-sem-checar",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 14
+    },
+    {
+      "id": "APP-O04",
+      "scanner": "onboarding_scan",
+      "regra": "negado-sem-ajustes",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 14,
+      "nota": "achado de repo: o scanner ancora no primeiro pedido em ordem de arquivo"
+    },
+    {
+      "id": "APP-O05",
+      "scanner": "onboarding_scan",
+      "regra": "dica-sem-persistir",
+      "arquivo": "app/(tabs)/perfil.tsx",
+      "linha": 20
+    },
+    {
+      "id": "APP-O06",
+      "scanner": "onboarding_scan",
+      "regra": "carrossel-antes-do-valor",
+      "arquivo": "app/onboarding.tsx",
+      "linha": 3
+    },
+    {
+      "id": "APP-O07",
+      "scanner": "onboarding_scan",
+      "regra": "estado-so-em-memoria",
+      "arquivo": "app/onboarding.tsx",
+      "linha": 13
+    },
+    {
+      "id": "APP-P01",
+      "scanner": "pii_scan",
+      "regra": "PRV-ARM",
+      "arquivo": "src/lib/session.ts",
+      "linha": 14,
+      "nota": "token em AsyncStorage"
+    },
+    {
+      "id": "APP-P02",
+      "scanner": "pii_scan",
+      "regra": "PRV-LOG",
+      "arquivo": "src/lib/session.ts",
+      "linha": 15
+    },
+    {
+      "id": "APP-P03",
+      "scanner": "pii_scan",
+      "regra": "PRV-TER",
+      "arquivo": "app/_layout.tsx",
+      "linha": 16,
+      "nota": "e-mail no Sentry.setUser"
+    },
+    {
+      "id": "APP-P04",
+      "scanner": "pii_scan",
+      "regra": "PRV-LIT",
+      "arquivo": "src/lib/api.ts",
+      "linha": 4,
+      "nota": "e-mail fictício escrito no código"
+    },
+    {
+      "id": "APP-P05",
+      "scanner": "pii_scan",
+      "regra": "PRV-LIT",
+      "arquivo": "src/lib/api.ts",
+      "linha": 5,
+      "nota": "CPF de exemplo (válido pelo dígito) escrito no código"
+    },
+    {
+      "id": "APP-P06",
+      "scanner": "pii_scan",
+      "regra": "PRV-CTA",
+      "arquivo": "",
+      "linha": 0,
+      "nota": "achado de repo: tem cadastro e nenhuma exclusão de conta"
+    },
+    {
+      "id": "APP-P07",
+      "scanner": "pii_scan",
+      "regra": "PRV-POL",
+      "arquivo": "",
+      "linha": 0,
+      "nota": "achado de repo: sem link de política de privacidade"
+    },
+    {
+      "id": "APP-F01",
+      "scanner": "preflight",
+      "regra": "ACC01",
+      "arquivo": "",
+      "linha": 0,
+      "nota": "achado de repo"
+    },
+    {
+      "id": "APP-F02",
+      "scanner": "preflight",
+      "regra": "IOS03",
+      "arquivo": "app.json",
+      "linha": 17,
+      "nota": "expo-image-picker sem texto de permissão"
+    },
+    {
+      "id": "APP-F03",
+      "scanner": "preflight",
+      "regra": "IOS03",
+      "arquivo": "app.json",
+      "linha": 18,
+      "nota": "expo-location só com o texto de uso em primeiro plano; o plugin põe o texto padrão nas outras chaves"
+    },
+    {
+      "id": "APP-F04",
+      "scanner": "preflight",
+      "regra": "AND11",
+      "arquivo": "app.json",
+      "linha": 17
+    },
+    {
+      "id": "APP-F05",
+      "scanner": "preflight",
+      "regra": "IOS07",
+      "arquivo": "app.json",
+      "linha": 10
+    },
+    {
+      "id": "APP-F06",
+      "scanner": "preflight",
+      "regra": "OTA02",
+      "arquivo": "app.json",
+      "linha": 6
+    },
+    {
+      "id": "APP-F07",
+      "scanner": "preflight",
+      "regra": "PRV01",
+      "arquivo": "",
+      "linha": 0,
+      "nota": "achado de repo"
+    },
+    {
+      "id": "APP-F08",
+      "scanner": "preflight",
+      "regra": "IOS02",
+      "arquivo": "app.json",
+      "linha": 0
+    },
+    {
+      "id": "APP-F09",
+      "scanner": "preflight",
+      "regra": "VER03",
+      "arquivo": "eas.json",
+      "linha": 0
+    },
+    {
+      "id": "APP-C01",
+      "scanner": "cost_inventory",
+      "regra": "Apple App Store",
+      "arquivo": "app.json",
+      "linha": 9
+    },
+    {
+      "id": "APP-C02",
+      "scanner": "cost_inventory",
+      "regra": "Compras no app (lojas)",
+      "arquivo": "package.json",
+      "linha": 21
+    },
+    {
+      "id": "APP-C03",
+      "scanner": "cost_inventory",
+      "regra": "Expo EAS",
+      "arquivo": "eas.json",
+      "linha": 1
+    },
+    {
+      "id": "APP-C04",
+      "scanner": "cost_inventory",
+      "regra": "Expo EAS",
+      "arquivo": "package.json",
+      "linha": 17
+    },
+    {
+      "id": "APP-C05",
+      "scanner": "cost_inventory",
+      "regra": "GitHub Actions",
+      "arquivo": ".github/workflows/release.yml",
+      "linha": 1
+    },
+    {
+      "id": "APP-C06",
+      "scanner": "cost_inventory",
+      "regra": "Google Play",
+      "arquivo": "app.json",
+      "linha": 13
+    },
+    {
+      "id": "APP-C07",
+      "scanner": "cost_inventory",
+      "regra": "RevenueCat",
+      "arquivo": "package.json",
+      "linha": 21
+    },
+    {
+      "id": "APP-C08",
+      "scanner": "cost_inventory",
+      "regra": "Sentry",
+      "arquivo": "package.json",
+      "linha": 12
+    },
+    {
+      "id": "APP-C09",
+      "scanner": "cost_inventory",
+      "regra": "ralo:CI-LINUX",
+      "arquivo": ".github/workflows/release.yml",
+      "linha": 5
+    },
+    {
+      "id": "APP-C10",
+      "scanner": "cost_inventory",
+      "regra": "ralo:EAS-GATILHO",
+      "arquivo": ".github/workflows/release.yml",
+      "linha": 8
+    },
+    {
+      "id": "APP-C11",
+      "scanner": "cost_inventory",
+      "regra": "ralo:EAS-GATILHO",
+      "arquivo": "package.json",
+      "linha": 8
+    },
+    {
+      "id": "APP-D01",
+      "scanner": "detect_stack",
+      "regra": "multiplos-gerenciadores",
+      "arquivo": "package.json",
+      "linha": 0
+    },
+    {
+      "id": "APP-D02",
+      "scanner": "detect_stack",
+      "regra": "dep-git",
+      "arquivo": "package.json",
+      "linha": 0
+    },
+    {
+      "id": "APP-D03",
+      "scanner": "detect_stack",
+      "regra": "node-sem-versao",
+      "arquivo": "",
+      "linha": 0
+    },
+    {
+      "id": "APP-D04",
+      "scanner": "detect_stack",
+      "regra": "sem-bot",
+      "arquivo": "",
+      "linha": 0
+    },
+    {
+      "id": "APP-E01",
+      "scanner": "expo_check",
+      "regra": "sdk-desalinhado",
+      "arquivo": "package.json",
+      "linha": 11
+    },
+    {
+      "id": "APP-E02",
+      "scanner": "expo_check",
+      "regra": "sdk-desalinhado",
+      "arquivo": "package.json",
+      "linha": 14
+    },
+    {
+      "id": "APP-E03",
+      "scanner": "expo_check",
+      "regra": "hermes-v1",
+      "arquivo": "package.json",
+      "linha": 13
+    },
+    {
+      "id": "APP-X01",
+      "scanner": "dup_scan",
+      "regra": "clone",
+      "arquivo": "app/(tabs)/carrinho.tsx",
+      "linha": 6
+    },
+    {
+      "id": "APP-X02",
+      "scanner": "dup_scan",
+      "regra": "clone",
+      "arquivo": "app/(tabs)/pedidos.tsx",
+      "linha": 23
+    }
+  ]
+}

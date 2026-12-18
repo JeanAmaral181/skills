@@ -1,0 +1,240 @@
+{
+  "name": "ceo-skills",
+  "description": "Skills que cuidam de um app mobile Expo/React Native com servidor como um dono técnico: UX, código, testes, bug bash, onboarding, lançamento, dependências, privacidade, incidentes, custo e status para o dono. Instale o pacote ceo (todas) ou uma por uma.",
+  "owner": {
+    "name": "Jean Amaral Silva",
+    "url": "https://github.com/jeanamaralsilva"
+  },
+  "plugins": [
+    {
+      "name": "ceo",
+      "description": "Pacote completo: as 11 skills CEO mais a porta de entrada /ceo, que escolhe e encadeia a skill certa.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo",
+        "./ceo-ux",
+        "./ceo-deps",
+        "./ceo-code-review",
+        "./ceo-mobile-qa",
+        "./ceo-bug-bash",
+        "./ceo-onboarding",
+        "./ceo-ship",
+        "./ceo-brief",
+        "./ceo-incident",
+        "./ceo-privacy",
+        "./ceo-cost"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "mobile",
+        "expo",
+        "react-native",
+        "qa",
+        "ux",
+        "code-review",
+        "release",
+        "privacy",
+        "bundle"
+      ]
+    },
+    {
+      "name": "ceo-ux",
+      "description": "Auditoria de UI/UX de app mobile e web: mapa de telas, heurísticas, benchmark, propostas e motion.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-ux"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-ux",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "ux",
+        "ui",
+        "design-review",
+        "mobile"
+      ]
+    },
+    {
+      "name": "ceo-deps",
+      "description": "Dependências em um ou vários repos: segurança, supply chain, Expo SDK, Elixir/OTP, licenças e upgrades seguros.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-deps"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-deps",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "dependencies",
+        "security",
+        "supply-chain",
+        "expo"
+      ]
+    },
+    {
+      "name": "ceo-code-review",
+      "description": "Revisão e escrita de código no nível sênior, com memória entre sessões e detector de duplicação.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-code-review"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-code-review",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "code-review",
+        "refactoring",
+        "memory"
+      ]
+    },
+    {
+      "name": "ceo-mobile-qa",
+      "description": "QA de app mobile (iOS primeiro): matriz de casos, dois usuários em tempo real, estresse e prova de bug com vídeo.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-mobile-qa"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-mobile-qa",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "qa",
+        "testing",
+        "maestro",
+        "ios"
+      ]
+    },
+    {
+      "name": "ceo-bug-bash",
+      "description": "Bug bash exploratório em app React Native/Expo, incluindo o que o cliente acha feio.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-bug-bash"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-bug-bash",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "qa",
+        "bug-bash",
+        "react-native"
+      ]
+    },
+    {
+      "name": "ceo-onboarding",
+      "description": "Onboarding dentro do app Expo/React Native: empty states, checklist de primeiros passos e coach marks.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-onboarding"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-onboarding",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "onboarding",
+        "react-native",
+        "expo",
+        "activation"
+      ]
+    },
+    {
+      "name": "ceo-ship",
+      "description": "Lançar versão na App Store e no Google Play: pré-voo, rejeições, privacidade, OTA ou build, lançamento gradual e rollback.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-ship"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-ship",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "release",
+        "app-store",
+        "google-play",
+        "expo"
+      ]
+    },
+    {
+      "name": "ceo-brief",
+      "description": "Brief de status em linguagem de negócio para o dono não técnico: o que chegou ao cliente, riscos, quanto falta e decisões, a partir de git, PRs, CI e deploys.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-brief"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-brief",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "status-update",
+        "stakeholder",
+        "investor-update",
+        "git"
+      ]
+    },
+    {
+      "name": "ceo-incident",
+      "description": "Incidente de produção em app mobile com servidor: impacto, triagem, mitigação com rollback do servidor, OTA e lojas, comunicação, linha do tempo e postmortem sem culpa.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-incident"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-incident",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "incident-response",
+        "postmortem",
+        "rollback",
+        "expo"
+      ]
+    },
+    {
+      "name": "ceo-privacy",
+      "description": "Privacidade e proteção de dados de app mobile com servidor: mapa de dados pelo código, LGPD e GDPR, exclusão de conta, App Privacy e Data safety, SDKs, logs, incidente com dado pessoal e menores.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-privacy"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-privacy",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "privacy",
+        "lgpd",
+        "gdpr",
+        "data-protection"
+      ]
+    },
+    {
+      "name": "ceo-cost",
+      "description": "Custo de manter app mobile com servidor no ar: inventário de serviços pagos pelo código, custo por usuário em faixa com preço oficial datado, ralos, taxas de loja e pagamento, IA e plano de corte.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./ceo-cost"
+      ],
+      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-cost",
+      "repository": "https://github.com/jeanamaralsilva/skills",
+      "license": "MIT",
+      "keywords": [
+        "cost",
+        "finops",
+        "pricing",
+        "llm-cost"
+      ]
+    }
+  ]
+}
