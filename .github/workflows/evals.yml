@@ -1,7 +1,7 @@
 name: Evals (LLM, pago)
 
-# Camada paga: roda evals/cases com `claude plugin eval` só quando alguém pede ou numa tag
-# de versão. A camada grátis (scanners x defeitos plantados) roda em todo PR no ci.yml.
+# Camada paga: roda evals/cases com `claude plugin eval` só quando alguém pede (Actions >
+# Run workflow), porque cada rodada custa e precisa do secret ANTHROPIC_API_KEY. A camada grátis (scanners x defeitos plantados) roda em todo PR no ci.yml.
 on:
   workflow_dispatch:
     inputs:
@@ -17,8 +17,6 @@ on:
       tag:
         description: "Filtro de casos: roteamento, comportamento, ceo-ux... (vazio = todos)"
         default: ""
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: read

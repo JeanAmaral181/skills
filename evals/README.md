@@ -56,7 +56,7 @@ claude plugin eval /tmp/ceo-skills-eval --trust-plugin --no-publish --ablation n
 
 `--ablation none` é necessário: no modo padrão com e sem plugin, o grader `tool_used: Skill` vira só indicador e sai da nota. `--tag` filtra por `roteamento`, `comportamento` ou pelo nome da skill. O destino do `montar_plugin.sh` não pode existir: o script não apaga nada.
 
-**No GitHub:** `.github/workflows/evals.yml` roda com o botão "Run workflow" (escolhe modelo, teto de custo, runs e tag) ou ao criar uma tag `v*`. Usa o secret `ANTHROPIC_API_KEY` e sobe `evals/results/<versão>.json` e o `.html` como artefato. `evals/results/` fica fora do git.
+**No GitHub:** `.github/workflows/evals.yml` roda com o botão "Run workflow" (escolhe modelo, teto de custo, runs e tag) (só manual: cada rodada custa). Usa o secret `ANTHROPIC_API_KEY` e sobe `evals/results/<versão>.json` e o `.html` como artefato. `evals/results/` fica fora do git.
 
 **Como ler:** no JSON, `aggregates.overallScore` dá a nota geral, `cases[].aggregates.score` a de cada caso, e `cases[].arms.with[].graders[]` traz `passed` e `explanation` de cada grader. Exit 1 quer dizer algum caso abaixo de `--threshold` (padrão 1.0). Exit 2 quer dizer que o teto de custo estourou e o resultado é parcial (`partial: true`).
 
