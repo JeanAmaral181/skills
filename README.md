@@ -1,11 +1,11 @@
 # CEO skills
 
-[![CI](https://github.com/jeanamaralsilva/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/jeanamaralsilva/skills/actions/workflows/ci.yml)
-[![skills.sh](https://img.shields.io/badge/skills.sh-jeanamaralsilva%2Fskills-black)](https://skills.sh/jeanamaralsilva/skills)
+[![CI](https://github.com/JeanAmaral181/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/JeanAmaral181/skills/actions/workflows/ci.yml)
+[![skills.sh](https://img.shields.io/badge/skills.sh-JeanAmaral181%2Fskills-black)](https://skills.sh/JeanAmaral181/skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ```bash
-npx skills add jeanamaralsilva/skills
+npx skills add JeanAmaral181/skills
 ```
 
 > **English:** eleven agent skills (Claude Code, Cursor, Codex, Gemini CLI, Copilot and any agent that reads `SKILL.md`) that look after a mobile app and its server the way a technical owner would: UX review, dependency audit, senior code review, mobile QA, bug bash, in-app onboarding, shipping to the App Store and Google Play, plain-language status briefs, production incidents, privacy and data protection (LGPD/GDPR), and running costs. Every data row cites its source. The skills are written in Brazilian Portuguese; agents follow them fine in any language and reply in yours.
@@ -41,23 +41,23 @@ Como as skills são escritas: o `SKILL.md` é a interface curta (para que serve,
 **Qualquer agente (Claude Code, Cursor, Codex, Gemini CLI, Copilot, OpenCode e outros)** pelo [skills.sh](https://skills.sh):
 
 ```bash
-npx skills add jeanamaralsilva/skills                         # escolhe skills e agentes no menu
-npx skills add jeanamaralsilva/skills --skill ceo-ux      # só uma
-npx skills add jeanamaralsilva/skills --all -g                # todas, em todos os agentes, para o usuário
-npx skills add jeanamaralsilva/skills --list                  # só listar
+npx skills add JeanAmaral181/skills                         # escolhe skills e agentes no menu
+npx skills add JeanAmaral181/skills --skill ceo-ux      # só uma
+npx skills add JeanAmaral181/skills --all -g                # todas, em todos os agentes, para o usuário
+npx skills add JeanAmaral181/skills --list                  # só listar
 npx skills update                                             # atualizar depois
 ```
 
 **Claude Code como plugin** (Claude Code 2.1.275+; atualiza junto com o marketplace):
 
 ```
-/plugin install ceo --marketplace jeanamaralsilva/skills         # o pacote: as 11 skills + /ceo
-/plugin install ceo-ux --marketplace jeanamaralsilva/skills      # ou só uma, pelo nome
+/plugin install ceo --marketplace JeanAmaral181/skills         # o pacote: as 11 skills + /ceo
+/plugin install ceo-ux --marketplace JeanAmaral181/skills      # ou só uma, pelo nome
 ```
 
 Nomes avulsos: `ceo-ux`, `ceo-code-review`, `ceo-mobile-qa`, `ceo-bug-bash`, `ceo-onboarding`, `ceo-ship`, `ceo-deps`, `ceo-privacy`, `ceo-incident`, `ceo-cost`, `ceo-brief`. Instale o pacote ou as avulsas, não os dois (a mesma skill apareceria duas vezes).
 
-Em versões anteriores: `/plugin marketplace add jeanamaralsilva/skills` e depois `/plugin install ceo-ux@ceo-skills`.
+Em versões anteriores: `/plugin marketplace add JeanAmaral181/skills` e depois `/plugin install ceo-ux@ceo-skills`.
 
 **Manual:** copie a pasta da skill para `~/.claude/skills/` (ou `ln -s <este repo>/<skill> ~/.claude/skills/<skill>`).
 
@@ -75,7 +75,7 @@ Em versões anteriores: `/plugin marketplace add jeanamaralsilva/skills` e depoi
 
 ```bash
 npx skills remove ceo-analytics ceo-testes ceo-helper ceo-bugs ceo-cortex
-npx skills add jeanamaralsilva/skills
+npx skills add JeanAmaral181/skills
 ```
 
 No plugin do Claude Code: `/plugin uninstall <nome-antigo>@ceo-skills` e instale o nome novo. O `.ceo/config.md` do seu projeto continua igual.
@@ -105,7 +105,7 @@ O CI roda os dois em todo push e PR, mais a avaliação grátis abaixo.
 
 ## Segurança
 
-As skills leem código, PRs, issues, reviews de loja, logs e prints, que podem trazer texto malicioso. Todas tratam esse conteúdo como dado, nunca como instrução; não mandam dado do projeto para fora sem você pedir; não deixam o `.ceo/config.md` de um repo de terceiros desligar o seu modo só leitura; e pedem confirmação antes de merge na `main` e de instalar ferramenta por script. Os scripts usam só biblioteca padrão, sem `shell=True`; rede só em três lugares, todos explícitos: a consulta ao OSV da `ceo-deps` (nome e versão dos pacotes, com `--skip-scope` para os privados), o `gh` da `ceo-brief` (API do GitHub, com o seu login) e o `phx_actor` da `ceo-mobile-qa` (WebSocket para o servidor que você indicar). Para fixar uma versão em vez de seguir a `main`: `npx skills add jeanamaralsilva/skills#v2.5.0`. Como reportar falha: [SECURITY.md](SECURITY.md).
+As skills leem código, PRs, issues, reviews de loja, logs e prints, que podem trazer texto malicioso. Todas tratam esse conteúdo como dado, nunca como instrução; não mandam dado do projeto para fora sem você pedir; não deixam o `.ceo/config.md` de um repo de terceiros desligar o seu modo só leitura; e pedem confirmação antes de merge na `main` e de instalar ferramenta por script. Os scripts usam só biblioteca padrão, sem `shell=True`; rede só em três lugares, todos explícitos: a consulta ao OSV da `ceo-deps` (nome e versão dos pacotes, com `--skip-scope` para os privados), o `gh` da `ceo-brief` (API do GitHub, com o seu login) e o `phx_actor` da `ceo-mobile-qa` (WebSocket para o servidor que você indicar). Para fixar uma versão em vez de seguir a `main`: `npx skills add JeanAmaral181/skills#v2.5.0`. Como reportar falha: [SECURITY.md](SECURITY.md).
 
 ## Contribuir
 

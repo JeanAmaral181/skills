@@ -50,7 +50,7 @@ Lições de campo de app Expo com servidor Phoenix (bug bash, pentest e estresse
 
 ## 1.0.0 (2026-10-16)
 
-- Instalação pelo [skills.sh](https://skills.sh) (`npx skills add jeanamaralsilva/skills`) e como marketplace de plugins do Claude Code.
+- Instalação pelo [skills.sh](https://skills.sh) (`npx skills add JeanAmaral181/skills`) e como marketplace de plugins do Claude Code.
 - Novas skills: `ceo-bugs` (bug bash exploratório) e `ceo-helper` (onboarding dentro do app).
 - Skills prontas para qualquer projeto: exemplos de domínio viraram exemplos rotulados, aprendizados do `ceo-bugs` ficam em `.ceo/aprendizados.md` no seu repo, dependências entre skills são opcionais.
 - Descrições com gatilhos em português e inglês e com "quando não usar", sem sobreposição entre `ceo-testes` e `ceo-bugs`.

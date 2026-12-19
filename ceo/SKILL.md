@@ -15,7 +15,7 @@ Uma porta só para as 11 skills. Esta skill não audita, não testa e não corri
 1. **Contexto.** Leia `.ceo/config.md` na raiz do repo, se existir (repos, `read_only`, limites da máquina). `read_only: true` vale para todas as skills chamadas.
 2. **Objetivo.** Diga em 1 linha o que o usuário quer decidir ou receber. Se duas leituras mudam a skill escolhida, faça 1 pergunta; senão, siga com a mais provável e diga qual escolheu.
 3. **Escolha.** Use a tabela abaixo. Um pedido de uma área = uma skill. Pedido amplo = uma combinação da seção "Rodadas".
-4. **Chame.** Invoque a skill pelo nome exato (ferramenta Skill). Se ela não estiver instalada, diga o comando para instalar (`npx skills add jeanamaralsilva/skills --skill <nome>`) e siga com as que estão.
+4. **Chame.** Invoque a skill pelo nome exato (ferramenta Skill). Se ela não estiver instalada, diga o comando para instalar (`npx skills add JeanAmaral181/skills --skill <nome>`) e siga com as que estão.
 5. **Junte.** Numa rodada com várias skills, entregue um resumo único por prioridade (P0 a P3), sem repetir o mesmo achado de duas skills, e com o caminho de cada relatório completo.
 6. **Verificar.** Confira que cada skill chamada terminou com o próprio passo de verificação, ou diga o que ficou sem verificar.
 

@@ -3,7 +3,7 @@
   "description": "Skills que cuidam de um app mobile Expo/React Native com servidor como um dono técnico: UX, código, testes, bug bash, onboarding, lançamento, dependências, privacidade, incidentes, custo e status para o dono. Instale o pacote ceo (todas) ou uma por uma.",
   "owner": {
     "name": "Jean Amaral Silva",
-    "url": "https://github.com/jeanamaralsilva"
+    "url": "https://github.com/JeanAmaral181"
   },
   "plugins": [
     {
@@ -25,8 +25,8 @@
         "./ceo-privacy",
         "./ceo-cost"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "mobile",
@@ -48,8 +48,8 @@
       "skills": [
         "./ceo-ux"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-ux",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-ux",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "ux",
@@ -66,8 +66,8 @@
       "skills": [
         "./ceo-deps"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-deps",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-deps",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "dependencies",
@@ -84,8 +84,8 @@
       "skills": [
         "./ceo-code-review"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-code-review",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-code-review",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "code-review",
@@ -101,8 +101,8 @@
       "skills": [
         "./ceo-mobile-qa"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-mobile-qa",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-mobile-qa",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "qa",
@@ -119,8 +119,8 @@
       "skills": [
         "./ceo-bug-bash"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-bug-bash",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-bug-bash",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "qa",
@@ -136,8 +136,8 @@
       "skills": [
         "./ceo-onboarding"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-onboarding",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-onboarding",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "onboarding",
@@ -154,8 +154,8 @@
       "skills": [
         "./ceo-ship"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-ship",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-ship",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "release",
@@ -172,8 +172,8 @@
       "skills": [
         "./ceo-brief"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-brief",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-brief",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "status-update",
@@ -190,8 +190,8 @@
       "skills": [
         "./ceo-incident"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-incident",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-incident",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "incident-response",
@@ -208,8 +208,8 @@
       "skills": [
         "./ceo-privacy"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-privacy",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-privacy",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "privacy",
@@ -226,8 +226,8 @@
       "skills": [
         "./ceo-cost"
       ],
-      "homepage": "https://github.com/jeanamaralsilva/skills/tree/main/ceo-cost",
-      "repository": "https://github.com/jeanamaralsilva/skills",
+      "homepage": "https://github.com/JeanAmaral181/skills/tree/main/ceo-cost",
+      "repository": "https://github.com/JeanAmaral181/skills",
       "license": "MIT",
       "keywords": [
         "cost",
